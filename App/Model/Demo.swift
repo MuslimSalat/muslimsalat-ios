@@ -78,13 +78,15 @@ enum Demo {
             var hijri = HijriDate(year: 1448, month: 9, day: 1)
             var distance = Int((day.noonUTC.timeIntervalSince(ramadanStart.noonUTC) / 86400).rounded())
             var month = 9, year = 1448
+            // Jumada al-Akhirah and Rajab of 30 days, Shaban of 29, as the server has them.
+            func length(_ month: Int) -> Int { month == 8 ? 29 : month == 6 || month % 2 == 1 || month == 7 ? 30 : 29 }
             while distance < 0 {
                 month -= 1
                 if month == 0 { month = 12; year -= 1 }
-                distance += month % 2 == 1 ? 30 : 29
+                distance += length(month)
             }
-            while distance >= (month % 2 == 1 ? 30 : 29) {
-                distance -= month % 2 == 1 ? 30 : 29
+            while distance >= length(month) {
+                distance -= length(month)
                 month += 1
                 if month == 13 { month = 1; year += 1 }
             }

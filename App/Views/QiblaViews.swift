@@ -135,6 +135,7 @@ struct QiblaScreen: View {
         .foregroundStyle(Theme.ink)
         .background(Theme.night.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
+        .toolbarColorScheme(.dark, for: .tabBar)
         .sensoryFeedback(.success, trigger: QiblaReading(model: model)?.facing ?? false) { was, now in !was && now }
         .onAppear { model.compass.start() }
         .onDisappear { model.compass.stop() }

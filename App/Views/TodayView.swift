@@ -322,7 +322,7 @@ struct PrayerRows: View {
         .padding(.leading, 14)
         .padding(.trailing, 4)
         .frame(minHeight: height)
-        .background(row.state == .now ? Theme.goldSoft : .clear)
+        .background { Rectangle().fill(row.state == .now ? Theme.goldSoft : .clear) }
     }
 
     private func tag(_ text: LocalizedStringKey, _ colour: Color) -> some View {
