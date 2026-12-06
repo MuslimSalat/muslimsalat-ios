@@ -6,6 +6,7 @@ Follows `../SPEC.md`.
 
 Step 1, design: published for approval, no app code yet.
 Mockups and feature list: https://claude.ai/artifact/H8AwvP2Rv2XXsJakGDZqjU
+Includes the update states of SPEC §7 (update available, please update, notice).
 
 Open decisions (waiting for the owner):
 
@@ -19,3 +20,8 @@ Open decisions (waiting for the owner):
 ## Design sources
 
 `design/*.py` generate the mockup boards (`python3 design/build.py`, output in `design/root/`, not committed).
+
+## Build notes
+
+- Update check: `/api/apps.json` (SPEC §7) is not deployed yet; build against a local v5 or a fixture.
+- The iOS API key is live (confirmed 6 December 2026).

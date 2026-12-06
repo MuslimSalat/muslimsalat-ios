@@ -140,3 +140,36 @@ def states_board():
         phone(d, t, "Notifications refused"), phone(e, t, "Saved times running out", "The last of the scheduled slots is this reminder notification (shown inset)."),
         phone(f, t, "A city in another time zone", "Sample Makkah times. Countdown and alerts use the place's own zone."))
     page("States.dc.html", "Errors and offline", width_for(6), 1360, inner)
+
+
+def update_banner(t, icon, title, text, primary, secondary="", kind="gold"):
+    bg, fg = (t["warnbg"], t["warn"]) if kind == "warn" else (t["goldsoft"], t["ink"])
+    solid = f"background:{t['gold']};color:{t['onGold']};border:1px solid {t['gold']};"
+    quiet = "background:none;color:inherit;border:1px solid transparent;"
+    b = f'<button style="min-height:36px;padding:0 16px;border-radius:999px;font:600 13px {SANS};{solid}">{primary}</button>'
+    if secondary:
+        b += f'<button style="min-height:36px;padding:0 12px;border-radius:999px;font:600 13px {SANS};{quiet}">{secondary}</button>'
+    return (f'<div style="display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:{bg};color:{fg};font-size:13px;line-height:1.4">{ic(icon, 20, fg)}'
+            f'<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0"><b style="font-size:14px">{title}</b><span>{text}</span><div style="display:flex;gap:8px;flex-wrap:wrap">{b}</div></div></div>')
+
+
+def updates_board():
+    t = D
+    date = "Sun 6 December · 26 Jumada al-Akhirah 1448"
+    lst = london(["past", "past", "now", "next", "later", "later"])
+    def home(b):
+        return screen(placebar(t, "London", date) + b + hero(t, "Asr", "1:37 pm", "0:57:12", .60, DOTS, h=132) + rows(t, lst, 39, 15), t, "today", gap=9)
+    a = home(update_banner(t, "download", "Update available", "Version 1.1.0. Sample message from the server.", "Open App Store", "Not now"))
+    b = home(update_banner(t, "warn", "Please update", "This version has a fault that matters. Your times and alerts keep working.", "Open App Store", kind="warn"))
+    c = home(update_banner(t, "info", "Notice", "Sample notice sent by muslimsalat.com to every app.", "Read more", "Dismiss"))
+    d = screen(nav(t, "About", "Display and general") +
+               f'<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0"><img src="{IMG["icon"]}" alt="" style="width:92px;height:92px;border-radius:21px"><div style="font:600 24px {SERIF}">MuslimSalat</div><div style="font-size:13px;color:{t["muted"]}">Version 1.0.0</div></div>' +
+               group(t, [("Update available", "1.1.0", "chev", "Opens the App Store", "download")]) +
+               group(t, [("Times and methods", "Checked today", "none", "Refreshed by themselves when they change on the server"), ("How times are calculated", "", "chev", "muslimsalat.com"), ("Privacy policy", "", "chev")]),
+               t, "settings", gap=14)
+    inner = heading("Updates", "The app asks muslimsalat.com at launch and once a day. New times or methods are fetched and every alert rescheduled silently, with no app update and nothing to tap. One banner at a time, and never a push notification. If the check fails, nothing is shown.") + row(
+        phone(a, t, "New version", "Shown once per version. “Not now” dismisses it; it stays listed under About."),
+        phone(b, t, "Please update (below the minimum)", "Returns on every launch until updated. Never blocks prayer times or alerts."),
+        phone(c, t, "Notice", "Shown once for each notice. “Read more” appears only when it has a link."),
+        phone(d, t, "About", "iOS apps cannot update themselves: the buttons open the App Store page."))
+    page("Updates.dc.html", "Update states", width_for(4), 1360, inner)

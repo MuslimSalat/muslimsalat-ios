@@ -53,6 +53,7 @@ P = {
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     "play": '<path d="M8 5l11 7-11 7z"/>',
     "stop": '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    "download": '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
 }
 
 
