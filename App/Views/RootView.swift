@@ -5,10 +5,20 @@ import MuslimSalatUI
 struct RootView: View {
     @Environment(AppModel.self) private var model
 
+    #if DEBUG
+    private static let showsGallery = ProcessInfo.processInfo.environment["MS_GALLERY"] != nil
+    private typealias Gallery = WidgetGallery
+    #else
+    private static let showsGallery = false
+    private typealias Gallery = EmptyView
+    #endif
+
     var body: some View {
         @Bindable var model = model
         Group {
-            if model.settings.onboarded {
+            if Self.showsGallery {
+                Gallery()
+            } else if model.settings.onboarded {
                 TabView(selection: $model.tab) {
                     TodayView()
                         .tabItem { Label("Today", image: "tab-today") }

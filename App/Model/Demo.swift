@@ -5,7 +5,7 @@ import MuslimSalatKit
 
 /// Sample data for UI tests: no network, no notifications, a clock that can be set.
 ///
-/// MS_DEMO=today|fresh|ramadan|offline  MS_NOW=2026-12-06T12:40:00Z  MS_NOTIF=denied  MS_UPDATE=1.1.0  MS_MINIMUM=1.1.0
+/// MS_DEMO=today|fresh|ramadan|offline|shared  MS_NOW=2026-12-06T12:40:00Z  MS_NOTIF=denied  MS_UPDATE=1.1.0  MS_MINIMUM=1.1.0
 enum Demo {
     struct Sample {
         var query: String
@@ -36,7 +36,9 @@ enum Demo {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("ms-demo", isDirectory: true)
         try? FileManager.default.removeItem(at: folder)
         UserDefaults.standard.removeObject(forKey: "ms.lastAdhan")
-        let store = SharedStore(files: FileStore(folder: folder))
+        // MS_DEMO=shared writes London into the App Group, so widgets can be added and looked at.
+        let shared = scene == "shared"
+        let store = shared ? SharedStore.standard() : SharedStore(files: FileStore(folder: folder))
 
         var settings = AppSettings()
         if scene != "fresh" {
@@ -44,6 +46,11 @@ enum Demo {
             settings.choose(Place(query: sample.query, name: sample.city, region: sample.country, latitude: sample.lat, longitude: sample.lng))
         }
         store.save(settings)
+        if shared, let request = settings.request {
+            let days = Self.days(sample, around: now)
+            store.save(TimesCache(request: request, info: Self.info(sample), days: days, months: [], hasRamadan: false,
+                                  fetchedAt: now, dataVersion: nil, deviceTimeZone: TimeZone.current.identifier))
+        }
         if scene == "offline", let request = settings.request {
             // Times saved some days ago; the network is gone.
             let days = Self.days(sample, around: now)
