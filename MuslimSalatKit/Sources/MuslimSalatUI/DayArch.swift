@@ -7,13 +7,16 @@ public struct DayArch: View {
     let lineWidth: CGFloat
     let track: Color
     let fill: Color
+    /// The colour behind, drawn round the ring that marks now.
+    let halo: Color
 
-    public init(progress: Double, dots: [Double], lineWidth: CGFloat = 6, track: Color = Theme.line, fill: Color = Theme.gold) {
+    public init(progress: Double, dots: [Double], lineWidth: CGFloat = 6, track: Color = Theme.line, fill: Color = Theme.gold, halo: Color = Theme.card) {
         self.progress = progress
         self.dots = dots
         self.lineWidth = lineWidth
         self.track = track
         self.fill = fill
+        self.halo = halo
     }
 
     public var body: some View {
@@ -40,7 +43,7 @@ public struct DayArch: View {
                 context.fill(circle(point(dot), lineWidth * 0.75), with: .color(dot <= progress ? fill : Theme.dim))
             }
             let now = point(progress)
-            context.fill(circle(now, lineWidth * 1.9), with: .color(Theme.card))
+            context.fill(circle(now, lineWidth * 1.9), with: .color(halo))
             context.fill(circle(now, lineWidth * 1.45), with: .color(fill))
         }
         .accessibilityHidden(true)
