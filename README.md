@@ -44,7 +44,7 @@ Approved by the owner ("Approve, all proposals"). Design: https://claude.ai/arti
 | 1 | Bundle id | `com.muslimsalat.app` (widgets `.widgets`, App Group `group.com.muslimsalat.app`, tips `.tip3 .tip10 .tip25 .tip50`) |
 | 2 | Notification clip length | About 18 s, ending at a natural pause |
 | 3 | Imsak equal to Fajr | One row, one alert |
-| 4 | Fajr recording with "as-salatu khayrun min an-nawm" | Use the one recording until a Fajr recording is supplied; keep the slot ready (not yet supplied) |
+| 4 | Fajr recording with "as-salatu khayrun min an-nawm" | Fajr uses its own recording (supplied 6 Dec 2026, see "Fajr adhan" below); every other prayer keeps the standard adhan |
 | 5 | "Ring even on silent" (iOS 26 alarms) | Left out of version 1 |
 | 6 | iPad "Coming days" table | Keep |
 | 7 | "Update while travelling" (Always location) | Include, off by default |
@@ -102,3 +102,12 @@ Approved by the owner ("Approve, all proposals"). Design: https://claude.ai/arti
 **Support**
 
 ![Support](docs/design/Support.png)
+
+## Fajr adhan
+
+Fajr, and only Fajr, plays its own recording with the extra line "as-salatu khayrun min an-nawm".
+
+- `App/Resources/Audio/adhan-fajr.mp3`: the full recording (4 min 2 s, 96 kbps, no tags), played with AVAudioPlayer while the app is open or when a Fajr notification is tapped.
+- `App/Resources/Audio/adhan-fajr-notify.caf`: the Fajr notification sound, the first 17.8 s with a one-second fade, mono IMA4 (iOS caps a notification sound at 30 s). Cut from the mp3 with `ffmpeg -t 17.8 -af afade=t=out:st=16.8:d=1.0 -ac 1 -ar 44100` then `afconvert -f caff -d ima4`.
+- Code: `AdhanPlayer.recording(fajr:)` and `NotificationScheduler.fajrClip` pick them; if a file is missing the standard adhan is used.
+- Provenance (repo only, not in the app or the store text): source abodehq/Athan-MP3, "Athan Al-fajer - Malek chebae.mp3", no licence stated; the owner confirmed on 6 Dec 2026 that we may use it. The Mac session removed the tags.

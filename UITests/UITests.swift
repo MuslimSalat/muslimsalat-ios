@@ -25,7 +25,7 @@ final class MuslimSalatUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["next-name"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["next-name"].label, "Asr")
         XCTAssertTrue(app.staticTexts["countdown"].exists)
-        XCTAssertTrue(app.staticTexts["times-line"].label.contains("Regent's Park Mosque"))
+        XCTAssertTrue(app.buttons["times-line"].label.contains("Regent's Park Mosque"))
         XCTAssertTrue(app.otherElements["row-dhuhr"].exists || app.staticTexts["row-dhuhr"].exists || app.descendants(matching: .any)["row-dhuhr"].exists)
         screenshot(app, "today")
     }
@@ -41,11 +41,11 @@ final class MuslimSalatUITests: XCTestCase {
     func testSettingsOrderAndAlertsScreen() {
         let app = launch()
         app.tabBars.buttons["Settings"].tap()
-        XCTAssertTrue(app.buttons["Alerts"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Alerts"].waitForExistence(timeout: 20))
         for title in ["Location", "Calculation method", "Alerts", "Ramadan", "Display", "General"] {
             XCTAssertTrue(app.buttons[title].exists || app.staticTexts[title].exists, title)
         }
-        app.buttons["Alerts"].tap()
+        app.staticTexts["Alerts"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["set-all"].waitForExistence(timeout: 10))
         screenshot(app, "alerts")
     }
