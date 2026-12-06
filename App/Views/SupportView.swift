@@ -43,6 +43,7 @@ struct SupportView: View {
     @ViewBuilder
     private func button(_ id: String, listPrice: String) -> some View {
         let product = model.tips.products[id]
+        let active = product != nil || model.tips.preview
         Button {
             Task { await model.tips.buy(id) }
         } label: {
@@ -51,13 +52,13 @@ struct SupportView: View {
                 else { Text(product?.displayPrice ?? listPrice).font(.title3.bold()) }
             }
             .frame(maxWidth: .infinity, minHeight: 60)
-            .foregroundStyle(product == nil ? Theme.dim : Theme.goldText)
-            .background(product == nil ? .clear : Theme.goldSoft, in: RoundedRectangle(cornerRadius: Theme.cornerRadius))
+            .foregroundStyle(active ? Theme.goldText : Theme.dim)
+            .background(active ? Theme.goldSoft : .clear, in: RoundedRectangle(cornerRadius: Theme.cornerRadius))
             .overlay(RoundedRectangle(cornerRadius: Theme.cornerRadius)
-                .strokeBorder(product == nil ? Theme.line : Theme.goldLine, style: StrokeStyle(lineWidth: 1, dash: product == nil ? [5] : [])))
+                .strokeBorder(active ? Theme.goldLine : Theme.line, style: StrokeStyle(lineWidth: 1, dash: active ? [] : [5])))
         }
         .buttonStyle(.plain)
-        .disabled(product == nil || model.tips.buying != nil)
+        .disabled(!active || model.tips.buying != nil)
         .accessibilityIdentifier(id)
     }
 }

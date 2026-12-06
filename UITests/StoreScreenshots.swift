@@ -65,6 +65,22 @@ final class StoreScreenshots: XCTestCase {
         try save(app, folder, "04-alerts-scrolled")
     }
 
+    /// The tip screen, for the review screenshot of the in-app purchases. The tips only show with the StoreKit test file.
+    func testSupport() throws {
+        let (app, folder) = try launch("today", ["MS_TIPS_PREVIEW": "1"])
+        openTab(app, "Settings")
+        XCTAssertTrue(app.staticTexts["General"].waitForExistence(timeout: 20))
+        app.staticTexts["General"].tap()
+        XCTAssertTrue(app.staticTexts["About MuslimSalat"].waitForExistence(timeout: 20))
+        app.staticTexts["About MuslimSalat"].tap()
+        let support = app.descendants(matching: .any)["support"]
+        XCTAssertTrue(support.waitForExistence(timeout: 20))
+        support.tap()
+        XCTAssertTrue(app.staticTexts["Your support is entirely optional. Every feature stays free whether or not you contribute."].waitForExistence(timeout: 20))
+        sleep(2)
+        try save(app, folder, "07-support")
+    }
+
     /// iPad only. A screenshot from XCTest comes out sideways in landscape, so this only turns the iPad and waits;
     /// the picture is taken from outside with `simctl io screenshot` once the file "landscape-ready" appears.
     func testTodayLandscapeOnIPad() throws {

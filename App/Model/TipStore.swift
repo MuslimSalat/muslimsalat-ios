@@ -13,8 +13,17 @@ final class TipStore {
     var message: Message?
     @ObservationIgnored private var listener: Task<Void, Never>?
 
+    /// Debug builds only: MS_TIPS_PREVIEW=1 shows the tip screen without products, for store screenshots.
+    let preview: Bool = {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["MS_TIPS_PREVIEW"] == "1"
+        #else
+        false
+        #endif
+    }()
+
     /// The section is shown only if the App Store returned at least one product.
-    var isAvailable: Bool { Config.supportEnabled && !products.isEmpty }
+    var isAvailable: Bool { Config.supportEnabled && (!products.isEmpty || preview) }
 
     /// Finishes every transaction, including ones approved later (Ask to Buy) or interrupted.
     func start() {
