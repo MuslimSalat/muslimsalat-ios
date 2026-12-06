@@ -27,3 +27,5 @@ Open decisions (waiting for the owner):
 - Update check: `/api/apps.json` (SPEC §7) is not deployed yet; build against a local v5 or a fixture.
 - The iOS API key is live (confirmed 6 December 2026).
 - Local mosque matching (SPEC §2): send no `method` and no `asr` unless the user picked one; never store `prayer_method_id` and resend it; refetch after ~5 km or another city; show "Times: <prayer_method_name>" on home and settings.
+- When the design is approved (SPEC §6): add "## Approved design" here with the date, artifact link, approved feature list, every decision with the owner's answer, and one rendered and checked PNG per board in `docs/design/`, shown here. Later re-approvals get new dated entries.
+- Donate (SPEC §8): none on the App Store for now. Build the About screen so a Donate row can be switched on by `DONATE_ENABLED` (off by default). Not in the mockups.
