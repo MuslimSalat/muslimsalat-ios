@@ -1,0 +1,21 @@
+# MuslimSalat for iPhone and iPad
+
+Follows `../SPEC.md`.
+
+## Status (6 December 2026)
+
+Step 1, design: published for approval, no app code yet.
+Mockups and feature list: https://claude.ai/artifact/H8AwvP2Rv2XXsJakGDZqjU
+
+Open decisions (waiting for the owner):
+
+1. Bundle id `com.muslimsalat.app` (+ `.widgets`, App Group `group.com.muslimsalat.app`).
+2. Notification clip: ~18 s (adhan.mp3 8.9–26.7 s, ends at a pause) instead of 30 s.
+3. Imsak equal to Fajr (most countries): one row, one alert.
+4. A Fajr adhan recording with "as-salatu khayrun min an-nawm".
+5. Opt-in "Ring even on silent" with iOS 26 AlarmKit: add to v1 or not.
+6. iPad "Coming days" table: keep or drop.
+
+## Design sources
+
+`design/*.py` generate the mockup boards (`python3 design/build.py`, output in `design/root/`, not committed).
