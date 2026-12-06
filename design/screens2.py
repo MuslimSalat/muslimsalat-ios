@@ -34,8 +34,8 @@ def qibla_board():
 def settings_board():
     t = D
     root = screen(nav(t, "Settings", "") +
-                  group(t, [("Location", "London", "chev", "Automatic", "pin"), ("Calculation method", "Automatic", "chev", "Regent's Park Mosque"), ("Asr", "", "none")]) +
-                  segmented(t, ["Standard", "Hanafi"], "Standard") +
+                  group(t, [("Location", "London", "chev", "Automatic", "pin"), ("Calculation method", "Automatic", "chev", "Times: " + RP), ("Asr", "", "none", "Automatic: as my local mosque")]) +
+                  segmented(t, ["Automatic", "Standard", "Hanafi"], "Automatic") +
                   group(t, [("Alerts", "Adhan", "chev", "", "adhan"), ("Ramadan", "Suhoor 30 min", "chev", "", "moon")]) +
                   group(t, [("Display", "System", "chev", "12-hour · theme"), ("General", "", "chev", "Language, Live Activity, about, privacy")],
                         foot="Alerts are scheduled through Thu 17 December.") , t, "settings", gap=12)
@@ -64,10 +64,17 @@ def settings_board():
                  group(t, [("Ramadan mode", "Automatic", "none", "On during the ninth month")]), t, "settings", gap=11)
     method = screen(nav(t, "Method") +
                     f'<label style="display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid {t["line"]};background:{t["card"]}">{ic("search", 18, t["muted"])}<input aria-label="Search methods" placeholder="Search 67 methods" style="flex:1;min-width:0;border:0;background:transparent;color:{t["ink"]};font:16px {SANS}"></label>' +
-                    group(t, [("Automatic for my country", "", "check", "Recommended. Now: Regent's Park Mosque")]) +
+                    group(t, [("Automatic: my local mosque", "", "check", "Recommended. Now: " + RP)]) +
                     group(t, [("Birmingham Central Mosque", "", "none", "Checked against its timetable"), ("East London Mosque", "", "none", "Checked · London Unified Prayer Timetable"),
                               ("ISNA / Fiqh Council (15°)", "", "none", "Checked against its timetable"), ("Moonsighting Committee Worldwide", "", "none", "Fajr 18°, Isha 18°"),
                               ("Muslim World League", "", "none", "Fajr 18°, Isha 17°"), ("Umm Al-Qura University, Makkah", "", "none", "Fajr 18.5°, Isha 90 min after sunset")], "All methods"), t, "settings", gap=11)
+    chosen = screen(nav(t, "Method") +
+                    note_box(t, "<span><b>Muslim World League replaces your local mosque's timetable</b> (Regent's Park Mosque).</span>", "warn", "warn") +
+                    btn(t, "Back to Automatic: my local mosque", "gold", h=48) +
+                    group(t, [("Automatic: my local mosque", "", "none", "Recommended")]) +
+                    group(t, [("Birmingham Central Mosque", "", "none", "Checked against its timetable"), ("Muslim World League", "", "check", "Fajr 18°, Isha 17°"),
+                              ("Umm Al-Qura University, Makkah", "", "none", "Fajr 18.5°, Isha 90 min after sunset")], "All methods") +
+                    times_line(t, "Muslim World League · your choice", "The same line appears on Today"), t, "settings", gap=11)
     gen = screen(nav(t, "Display and general") +
                  segmented(t, ["12-hour", "24-hour"], "12-hour") + segmented(t, ["System", "Light", "Dark"], "System") +
                  group(t, [("Language", "System", "chev", "Opens iOS Settings"), ("Live Activity countdown", "", "on", "Starts when you open the app")]) +
@@ -75,8 +82,8 @@ def settings_board():
                  note_box(t, "<span>No account, no ads, no analytics. Your place is sent to muslimsalat.com only to fetch prayer times.</span>"), t, "settings", gap=12)
     inner = heading("Settings", "Same set and order as every MuslimSalat app: Location, Method, Asr, Alerts, Ramadan, Display, General.") + row(
         phone(root, t, "Settings"), phone(alerts, t, "Alerts"), phone(one, t, "One prayer"), phone(ram, t, "Ramadan"),
-        phone(method, t, "Calculation method", "Names and details come from /api/methods.json and are cached."), phone(gen, t, "Display and general"))
-    page("Settings.dc.html", "Settings screens", width_for(6), 1360, inner)
+        phone(method, t, "Calculation method", "Names and details come from /api/methods.json and are cached."), phone(chosen, t, "A method chosen", "Says what it replaces; Automatic is one tap away. Choosing an Asr does the same for the mosque's Asr."), phone(gen, t, "Display and general"))
+    page("Settings.dc.html", "Settings screens", width_for(7), 1360, inner)
 
 
 def field(t, value, busy=False):
@@ -88,20 +95,20 @@ def field(t, value, busy=False):
 def location_board():
     t = L
     saved = group(t, [("London", "", "check", "UK · in use"), ("Makkah", "", "chev", "Saudi Arabia"), ("Kuala Lumpur", "", "chev", "Malaysia")], "Saved places", "Swipe a place to remove it.")
-    a = screen(nav(t, "Location") + field(t, "") + group(t, [("Automatic", "", "none", "Use this iPhone's location", "pin")]) + saved, t, "settings", gap=14)
+    a = screen(nav(t, "Location") + field(t, "") + group(t, [("Automatic", "", "none", "Use this iPhone's location", "pin"), ("Update while travelling", "", "offsw", "Needs “Always” location")], foot="Moving about 5 km or to another city brings that place's mosque times.") + saved, t, "settings", gap=14)
     kbd = f'<div style="flex:1"></div><div style="height:250px;margin:0 -16px;background:{t["card2"]};display:flex;align-items:center;justify-content:center;color:{t["muted"]};font-size:13px">iOS keyboard</div>'
     b = screen(nav(t, "Location") + field(t, "new york", True) + f'<div style="font-size:13px;color:{t["muted"]};text-align:center">Searching muslimsalat.com…</div>' + kbd, t, None, gap=14)
     result = (f'<div style="background:{t["card"]};border:2px solid {t["gold"]};border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">'
               f'<div style="font:600 12px {SANS};letter-spacing:.07em;text-transform:uppercase;color:{t["goldt"]}">Is this your place?</div>'
               f'<div style="font:600 30px/1.15 {SERIF}">New York</div><div style="color:{t["muted"]}">New York, NY, USA</div>'
-              f'<div style="font-size:14px">Local time zone: America/New_York<br>Qibla 58° from north<br>Method: Muslim Center of New York (automatic)</div>'
+              f'<div style="font-size:14px">Local time zone: America/New_York<br>Qibla 58° from north<br>Times: Muslim Center of New York (local mosque)</div>'
               + btn(t, "Use this place") + btn(t, "Not it, search again", "text", h=44) + "</div>")
     c = screen(nav(t, "Location") + field(t, "new york") + result + note_box(t, "<span>Add a country if the wrong one appears, for example “London Ontario”.</span>"), t, "settings", gap=14)
     d = screen(nav(t, "Location") + field(t, "lundon bridgee") +
                f'<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:34px 10px">{ic("search", 44, t["dim"], 1.4)}<div style="font:600 24px {SERIF}">Place not found</div><div style="color:{t["muted"]}">Check the spelling, or try the nearest town with its country.</div></div>' +
                saved, t, "settings", gap=14)
     inner = heading("Location search", "Text search through the MuslimSalat API; the answer's city, state and country are shown for confirmation before anything changes. Shown in the light theme.") + row(
-        phone(a, t, "Location", "Reached from the place pill on Today, or from Settings."),
+        phone(a, t, "Location", "With “While Using”, a move is noticed when the app is opened. The switch (off by default) lets iOS wake the app after a move so alerts follow you."),
         phone(b, t, "Searching"),
         phone(c, t, "Confirm the result", "Repeated names (state equal to city) are shown once."),
         phone(d, t, "Not found", "The API's “place not found” answer."))
@@ -117,9 +124,9 @@ def states_board():
     t = D
     date = "Sun 6 December · 26 Jumada al-Akhirah 1448"
     lst = london(["past", "past", "now", "next", "later", "later"])
-    def home(b, items=lst, d=date, place="London", count="0:57:12", rh=40, h=None):
+    def home(b, items=lst, d=date, place="London", count="0:57:12", rh=36, h=None, who=RP):
         h = h or hero(t, "Asr", "1:37 pm", count, .60, DOTS, h=132)
-        return screen(placebar(t, place, d) + b + h + rows(t, items, rh, 15), t, "today", gap=9)
+        return screen(placebar(t, place, d) + b + h + rows(t, items, rh, 15) + times_line(t, who), t, "today", gap=9)
     a = home(banner(t, "wifioff", "Offline. Showing times saved on 1 December. Your alerts still work.", kind="gold"))
     center = lambda icon, title, text, buttons: (f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 12px">{ic(icon, 56, t["goldt"], 1.3)}'
                                                  f'<div style="font:600 28px/1.2 {SERIF}">{title}</div><div style="color:{t["muted"]}">{text}</div></div>{buttons}')
@@ -130,11 +137,11 @@ def states_board():
     d = home(banner(t, "off", "Notifications are off, so there will be no adhan.", "Open iOS Settings"))
     e = home(banner(t, "warn", "Alerts are saved only until Tuesday. Connect to the internet to get next month.", "Update now") +
              f'<div style="padding:12px 14px;border-radius:18px;background:rgba(244,243,248,.96);color:#14141A;display:flex;gap:10px"><img src="{IMG["icon"]}" alt="" style="width:34px;height:34px;border-radius:8px"><div style="font-size:13px;line-height:1.35"><b>Keep your adhan coming</b><br>Open MuslimSalat to schedule the next days.</div></div>',
-             rh=34, h=hero(t, "Asr", "1:37 pm", "0:57:12", .60, DOTS, h=112))
+             rh=31, h=hero(t, "Asr", "1:37 pm", "0:57:12", .60, DOTS, h=106))
     mk = [("Fajr", "", "5:30 am", "adhan", "past"), ("Sunrise", "", "6:50 am", "off", "past"), ("Dhuhr", "", "12:12 pm", "adhan", "past"),
           ("Asr", "", "3:16 pm", "adhan", "now"), ("Maghrib", "", "5:35 pm", "adhan", "next"), ("Isha", "", "7:05 pm", "adhan", "later")]
     f = home(banner(t, "clock", "Makkah time (3 hours ahead of this iPhone). Alerts arrive at the Makkah prayer times.", "Use my location", "gold"),
-             mk, "Sun 6 December in Makkah", "Makkah", h=hero(t, "Maghrib", "5:35 pm in Makkah", "1:02:10", .84, DOTS, h=132))
+             mk, "Sun 6 December in Makkah", "Makkah", h=hero(t, "Maghrib", "5:35 pm in Makkah", "1:02:10", .84, DOTS, h=132), who=UQ)
     inner = heading("Errors and offline", "Saved times first, the network second. A problem is a short banner with one way out, never a blank screen.") + row(
         phone(a, t, "Offline, with saved times"), phone(b, t, "First launch, offline"), phone(c, t, "Loading"),
         phone(d, t, "Notifications refused"), phone(e, t, "Saved times running out", "The last of the scheduled slots is this reminder notification (shown inset)."),
@@ -158,7 +165,7 @@ def updates_board():
     date = "Sun 6 December · 26 Jumada al-Akhirah 1448"
     lst = london(["past", "past", "now", "next", "later", "later"])
     def home(b):
-        return screen(placebar(t, "London", date) + b + hero(t, "Asr", "1:37 pm", "0:57:12", .60, DOTS, h=132) + rows(t, lst, 39, 15), t, "today", gap=9)
+        return screen(placebar(t, "London", date) + b + hero(t, "Asr", "1:37 pm", "0:57:12", .60, DOTS, h=132) + rows(t, lst, 35, 15) + times_line(t, RP), t, "today", gap=9)
     a = home(update_banner(t, "download", "Update available", "Version 1.1.0. Sample message from the server.", "Open App Store", "Not now"))
     b = home(update_banner(t, "warn", "Please update", "This version has a fault that matters. Your times and alerts keep working.", "Open App Store", kind="warn"))
     c = home(update_banner(t, "info", "Notice", "Sample notice sent by muslimsalat.com to every app.", "Read more", "Dismiss"))

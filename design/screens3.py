@@ -101,7 +101,7 @@ def ipad_board():
     items = london(["past", "past", "now", "next", "later", "later"])
     date = "Sun 6 December · 26 Jumada al-Akhirah 1448"
     big = hero(t, "Asr", "1:37 pm", "0:57:12", .60, DOTS, w=500, h=180)
-    left = f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">{placebar(t, "London", date)}{big}{rows(t, items, 50, 17)}</div>'
+    left = f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">{placebar(t, "London", date)}{big}{rows(t, items, 50, 17)}{times_line(t, RP)}</div>'
     qcard = (f'<div style="background:radial-gradient(circle at 50% 45%,#25306A 0%,#0F1630 80%);border:1px solid {t["line"]};border-radius:16px;padding:16px;display:flex;align-items:center;gap:22px;justify-content:center">'
              f'{dial(220, 85, t=t)}<div style="display:flex;flex-direction:column;gap:6px"><div style="font:600 28px {SERIF}">Turn right 34°</div><div style="font-size:14px;color:{t["muted"]}">119° from north<br>4,794 km to Makkah</div></div></div>')
     right = f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">{qcard}{coming(t)}</div>'
@@ -109,7 +109,7 @@ def ipad_board():
     l = L
     pbig = hero(l, "Asr", "1:37 pm", "0:57:12", .60, DOTS, w=640, h=210)
     pq = (f'<div style="background:#10172E;color:#F3F1EA;border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:center;gap:22px">{dial(170, 85, t=D)}<div><div style="font:600 26px {SERIF}">Turn right 34°</div><div style="font-size:14px;color:#AEB6C8">119° from north · 4,794 km</div></div></div>')
-    port = f'<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:24px 28px 20px">{side(l, "Today")}{placebar(l, "London", date)}{pbig}{rows(l, items, 46, 17)}{pq}</div>'
+    port = f'<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:24px 28px 20px">{side(l, "Today")}{placebar(l, "London", date)}{pbig}{rows(l, items, 46, 17)}{times_line(l, RP)}{pq}</div>'
     inner = heading("iPad", "The same screens with the space used: times and Qibla side by side in landscape, stacked in portrait. In a narrow Split View it becomes the iPhone layout. Setup, Settings and the adhan screen appear as centred sheets. Vibrate is hidden on iPad.") + row(
         phone(land, t, "Landscape 11-inch, dark", "The Coming days table is an extra; keep or drop (see the overview). The Qibla card turns with the iPad.", 1194, 834, 34),
         phone(port, l, "Portrait, light", "", 834, 1194, 34))

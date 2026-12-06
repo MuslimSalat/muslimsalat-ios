@@ -192,6 +192,16 @@ def group(t, items, title="", foot="", mh=48):
     return f'<div>{head}<div style="background:{t["card"]};border:1px solid {t["line"]};border-radius:16px;overflow:hidden">{"".join(out)}</div>{tail}</div>'
 
 
+def times_line(t, name, extra=""):
+    e = f'<span>{extra}</span>' if extra else ""
+    return f'<div style="display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.35;color:{t["muted"]};text-align:center">{e}<button style="background:none;border:0;padding:3px 0;color:inherit;font:500 12px {SANS}">Times: {name}</button></div>'
+
+
+RP = "Regent's Park Mosque (London Central Mosque)"
+JAKIM = "JAKIM Malaysia (18° with 2 min ihtiyat)"
+UQ = "Umm Al-Qura University, Makkah"
+
+
 def nav(t, title, back="Settings"):
     b = f'<button style="display:flex;align-items:center;gap:2px;background:none;border:0;padding:0;min-height:44px;color:{t["goldt"]};font:500 16px {SANS}">{ic("back", 20)}<span>{back}</span></button>' if back else ""
     return f'<div style="display:flex;flex-direction:column">{b}<h3 style="margin:0;font:600 28px/1.2 {SERIF}">{title}</h3></div>'

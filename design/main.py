@@ -1,13 +1,13 @@
 from lib import *
 
 BOARDS = [  # file, title, w, h
-    ("Main.dc.html", "Overview and feature list", 1856, 1560),
+    ("Main.dc.html", "Overview and feature list", 1856, 1700),
     ("FirstRun.dc.html", "First-run setup", width_for(5), 1360),
     ("Today.dc.html", "Today", width_for(4), 1360),
     ("Ramadan.dc.html", "Ramadan mode", width_for(4), 1360),
     ("Adhan.dc.html", "Adhan and notifications", width_for(4), 1360),
     ("Qibla.dc.html", "Qibla", width_for(4), 1360),
-    ("Settings.dc.html", "Settings", width_for(6), 1360),
+    ("Settings.dc.html", "Settings", width_for(7), 1360),
     ("Location.dc.html", "Location search", width_for(4), 1360),
     ("States.dc.html", "Errors and offline", width_for(6), 1360),
     ("Surfaces.dc.html", "Widgets, Lock Screen, Dynamic Island", 1856, 1300),
@@ -46,7 +46,7 @@ def main():
     ]
     c2 = [
         card("Ramadan (turns itself on and off)", ["Banner and day counter, Suhoor, Imsak and Iftar rows", "Suhoor reminder 30 min before Imsak (off, 15, 30, 45, 60); chime, never an adhan", "Imsak: stop eating soon; Fajr ends suhoor", "Iftar is the Maghrib adhan, relabelled, one alert only", "Hijri date adjustment from -2 to +2 days"]),
-        card("Place and calculation", ["Automatic location, city search or saved places; location permission is never required", "Method automatic by country (recommended) or chosen from the live list (67 today)", "Asr: Standard or Hanafi"]),
+        card("Place and calculation", ["Automatic location, city search or saved places; location permission is never required", "<b>Automatic: my local mosque</b> (default): the server picks the place's own mosque timetable, or the country's usual method", "A method chosen from the live list (67 today) replaces it, with a note", "Asr: Automatic as my local mosque (default), Standard or Hanafi", "Fresh times after moving about 5 km or into another city", "Today and Settings show whose times these are"]),
         card("Offline", ["This month saved on the phone, next month fetched near month's end, Ramadan fetched when near", "Prayer alerts never need the network at prayer time", "Refetch on a new place, method, Asr, month or device time zone"]),
         card("Display and general", ["12 or 24 hour; System, Light or Dark", "Follows the system language, reusing the website's translations where they fit; right to left layouts", "Dynamic Type, VoiceOver, Reduce Motion", "About and privacy: no account, no ads, no tracking"]),
         card("Updates", ["Checks muslimsalat.com at launch and daily (background refresh when iOS allows)", "Changed times or methods: refetched and every alert rescheduled, silently", "New version: a dismissible banner, once per version, opening the App Store", "Too old: a Please update banner that never blocks times or alerts", "Server notices shown once; no push messages"]),
@@ -54,11 +54,11 @@ def main():
     c3 = [
         card("iPhone and iPad surfaces", ["Home Screen widgets: small, medium, large", "Lock Screen widgets: inline, circular, rectangular", "Live Activity and Dynamic Island countdown to the next prayer", "iPad: two columns, both orientations, Split View", "Shared App Group, so the Apple Watch app can join this project later"]),
         card("What iOS does not allow (the app says so)", ["A notification sound can last 30 seconds at most. At prayer time you hear the opening of the adhan; tap it, or have the app open, for the full adhan", "The silent switch mutes notification sounds. Focus lets them through only if Time Sensitive is allowed", "A Live Activity starts while the app is open (switch in Settings) and iOS ends it after 8 hours. Scheduling the next one ahead on iOS 26 will be tried during the build", "iPad cannot vibrate, so Vibrate is hidden there"]),
-        card("Please decide", ["Bundle id <b>com.muslimsalat.app</b> (widgets: com.muslimsalat.app.widgets, group: group.com.muslimsalat.app). OK?", "Notification clip: the first <b>18 seconds</b> of adhan, ending at a natural pause, rather than 30 seconds cut mid-phrase. OK?", "The API gives Imsak equal to Fajr in most countries (10 minutes earlier only in 15, such as Malaysia and Saudi Arabia). Design: show one row and send one alert when they are equal. OK?", "Fajr adhan: can you supply a recording with <i>as-salatu khayrun min an-nawm</i>? Until then Fajr uses the one recording, with a slot ready.", "Add an opt-in <b>Ring even on silent</b> for adhan using iOS 26 alarms, or leave it out of version 1? (Left out in these screens.)", "iPad shows a <b>Coming days</b> table in the spare space. Keep or drop?"], num=True),
+        card("Please decide", ["Bundle id <b>com.muslimsalat.app</b> (widgets: com.muslimsalat.app.widgets, group: group.com.muslimsalat.app). OK?", "Notification clip: the first <b>18 seconds</b> of adhan, ending at a natural pause, rather than 30 seconds cut mid-phrase. OK?", "The API gives Imsak equal to Fajr in most countries (10 minutes earlier only in 15, such as Malaysia and Saudi Arabia). Design: show one row and send one alert when they are equal. OK?", "Fajr adhan: can you supply a recording with <i>as-salatu khayrun min an-nawm</i>? Until then Fajr uses the one recording, with a slot ready.", "<b>Update while travelling</b>: an optional switch, off by default, asking for Always location so alerts follow you without opening the app. OK?", "Add an opt-in <b>Ring even on silent</b> for adhan using iOS 26 alarms, or leave it out of version 1? (Left out in these screens.)", "iPad shows a <b>Coming days</b> table in the spare space. Keep or drop?"], num=True),
     ]
     cols = "".join(f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:20px">{"".join(c)}</div>' for c in (c1, c2, c3))
     foot = '<p style="margin:0;font:15px/1.5 -apple-system,Inter,sans-serif;color:#4B473F">Screens below: first run, Today, Ramadan, adhan and notifications, Qibla, Settings, location search, errors and offline, widgets and Dynamic Island, iPad, updates.</p>'
-    page("Main.dc.html", "MuslimSalat iOS overview", 1856, 1560, head + f'<div style="display:flex;gap:24px;align-items:flex-start">{cols}</div>' + foot)
+    page("Main.dc.html", "MuslimSalat iOS overview", 1856, 1700, head + f'<div style="display:flex;gap:24px;align-items:flex-start">{cols}</div>' + foot)
 
 
 if __name__ == "__main__":

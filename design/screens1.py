@@ -16,9 +16,9 @@ def london(state, friday=False, tomorrow=False):
     return [n + (s,) for n, s in zip(names, state)]
 
 
-def today(t, date, h, items, foot="Regent's Park Mosque · Asr standard", place="London"):
+def today(t, date, h, items, foot="", place="London"):
     body = (placebar(t, place, date) + h + rows(t, items) +
-            f'<div style="font-size:12px;color:{t["muted"]};text-align:center">{foot}</div>')
+            times_line(t, RP, foot))
     return screen(body, t, "today")
 
 
@@ -62,7 +62,7 @@ def first_run():
                     + btn(t, "Allow notifications") + btn(t, "Not now", "text", h=44) + '<div style="height:10px"></div>', t, gap=12)
     done = screen(f'<h3 style="margin:22px 0 0;font:600 34px/1.2 {SERIF}">You are all set</h3>'
                   f'<p style="margin:0;color:{t["muted"]}">Next: Asr at 1:37 pm in London.</p>'
-                  + group(t, [("Location", "London", "chev"), ("Method", "Automatic", "chev", "Regent's Park Mosque (London Central Mosque)"), ("Asr", "Standard", "chev", "Shafi'i, Maliki, Hanbali"), ("Alerts", "Adhan", "chev")], "Tap a line to change it")
+                  + group(t, [("Location", "London", "chev"), ("Method", "Automatic", "chev", "Times: " + RP), ("Asr", "Automatic", "chev", "As my local mosque"), ("Alerts", "Adhan", "chev")], "Tap a line to change it")
                   + note_box(t, "<span>12 days of alerts are scheduled on this iPhone. They work without internet.</span>", "check", "ok")
                   + '<div style="flex:1"></div>' + btn(t, "Open today's times") + '<div style="height:26px"></div>', t, gap=14)
     inner = heading("First-run setup", "Three steps, then a summary. Method and Asr stay automatic unless the person changes them. Location permission is never required.") + row(
@@ -70,7 +70,7 @@ def first_run():
         phone(loc_body(False), t, "2 · Location", "“Use my location” brings up the iOS permission sheet (While Using)."),
         phone(loc_body(True), t, "2b · Location refused", "Goes straight to search. The app is never blocked."),
         phone(alerts, t, "3 · Alerts", "The 30-second limit is stated before permission is asked."),
-        phone(done, t, "Done", "One summary; each line opens its setting."))
+        phone(done, t, "Done", "Method and Asr start on the local mosque; nothing is sent to override it."))
     page("FirstRun.dc.html", "First-run setup", width_for(5), 1360, inner)
 
 
@@ -89,7 +89,7 @@ def today_board():
               hero(t, "Fajr", "Tomorrow 6:06 am", "8:51:40", .02, DOTS, label="Next, tomorrow"),
               [r[:4] + ("later",) for r in london(["later"] * 6, tomorrow=True)],
               "Showing Monday · Isha today was 5:33 pm")
-    inner = heading("Today", "The first screen. Tap the place to change it; tap a bell or speaker icon to change that prayer's alert.") + row(
+    inner = heading("Today", "The first screen. Tap the place to change it; tap a bell or speaker icon to change that prayer's alert. The last line says whose timetable these are.") + row(
         phone(a, t, "Afternoon, dark", "Dhuhr is current (gold), Asr is next, earlier prayers dimmed."),
         phone(b, L, "Evening, light", "Maghrib is current, Isha is next."),
         phone(c, t, "Friday", "Dhuhr reads Jumu'ah. Asr is set to chime here, as its icon shows."),
@@ -109,8 +109,8 @@ def ramadan_board():
     def strip(text, kind="gold"):
         bg, fg = (t["goldsoft"], t["goldt"]) if kind == "gold" else (t["warnbg"], t["warn"])
         return f'<div style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;background:{bg};color:{fg};font-size:13px;text-align:center;line-height:1.4">{text}</div>'
-    def scr(place, h, items, rh=38, foot=""):
-        f = f'<div style="font-size:12px;color:{t["muted"]};text-align:center">{foot}</div>' if foot else ""
+    def scr(place, h, items, rh=36, foot="", who=JAKIM):
+        f = times_line(t, who, foot)
         return screen(placebar(t, place, date, chip) + h + rows(t, items, rh, 15) + f, t, "today", gap=9)
     dots = [.04, .13, .52, .72, .90, 1]
     a = scr("Kuala Lumpur", hero(t, "Fajr", "6:18 am", "0:38:00", .0, dots, strip=strip("<b>Imsak 6:08 am</b> · eat and drink until Fajr"), h=132),
@@ -121,8 +121,8 @@ def ramadan_board():
             kl(["past", "past", "past", "past", "past", "now", "next", "later"]))
     ldn = [("Suhoor reminder", "", "5:14 am", "chime", "past"), ("Fajr", "suhoor ends", "5:44 am", "adhan", "past"), ("Sunrise", "", "7:21 am", "off", "past"),
            ("Dhuhr", "", "12:20 pm", "adhan", "past"), ("Asr", "", "2:40 pm", "adhan", "now"), ("Iftar", "Maghrib", "5:09 pm", "adhan", "next"), ("Isha", "", "6:40 pm", "adhan", "later")]
-    d = scr("London", hero(t, "Iftar", "Maghrib · 5:09 pm", "1:09:00", .80, dots, h=140), ldn, 42,
-            "Imsak is the same as Fajr for this method")
+    d = scr("London", hero(t, "Iftar", "Maghrib · 5:09 pm", "1:09:00", .80, dots, h=140), ldn, 40,
+            "Imsak is the same as Fajr for this method", RP)
     inner = heading("Ramadan mode", "Turns itself on from the Hijri date (with the adjustment setting) and off again after Ramadan. A banner, a day counter, and Suhoor, Imsak and Iftar rows.") + row(
         phone(a, t, "Before dawn", "Suhoor reminder has just chimed. Fajr is the hero; Imsak sits under the countdown."),
         phone(b, t, "Between Imsak and Fajr", "Worded as agreed: stop eating soon; Fajr ends suhoor."),
