@@ -12,6 +12,8 @@ final class StoreScreenshots: XCTestCase {
         app.launchEnvironment["MS_NOW"] = "2026-12-06T12:40:00Z"
         for (key, value) in extra { app.launchEnvironment[key] = value }
         app.launch()
+        // XCTest screenshots come out sideways in landscape, so everything but the landscape test is upright.
+        XCUIDevice.shared.orientation = .portrait
         return (app, URL(fileURLWithPath: folder))
     }
 
@@ -20,9 +22,22 @@ final class StoreScreenshots: XCTestCase {
         try app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(name).png"))
     }
 
+    /// A tab bar on iPhone; a row of buttons at the top on iPad.
+    private func openTab(_ app: XCUIApplication, _ name: String) {
+        let bar = app.tabBars.buttons[name]
+        if bar.waitForExistence(timeout: 5) { bar.tap() } else { app.buttons[name].firstMatch.tap() }
+    }
+
+    func testToday() throws {
+        let (app, folder) = try launch()
+        XCTAssertTrue(app.staticTexts["next-name"].waitForExistence(timeout: 20))
+        sleep(2)
+        try save(app, folder, "01-today")
+    }
+
     func testQibla() throws {
         let (app, folder) = try launch("today", ["MS_HEADING": "119"])
-        app.tabBars.buttons["Qibla"].tap()
+        openTab(app, "Qibla")
         XCTAssertTrue(app.staticTexts["qibla-status"].waitForExistence(timeout: 20))
         sleep(2)
         try save(app, folder, "02-qibla")
@@ -37,7 +52,7 @@ final class StoreScreenshots: XCTestCase {
 
     func testAlertsAndSettings() throws {
         let (app, folder) = try launch()
-        app.tabBars.buttons["Settings"].tap()
+        openTab(app, "Settings")
         XCTAssertTrue(app.staticTexts["Alerts"].waitForExistence(timeout: 20))
         sleep(1)
         try save(app, folder, "05-settings")
@@ -48,5 +63,18 @@ final class StoreScreenshots: XCTestCase {
         app.swipeUp()
         sleep(1)
         try save(app, folder, "04-alerts-scrolled")
+    }
+
+    /// iPad only. A screenshot from XCTest comes out sideways in landscape, so this only turns the iPad and waits;
+    /// the picture is taken from outside with `simctl io screenshot` once the file "landscape-ready" appears.
+    func testTodayLandscapeOnIPad() throws {
+        guard UIDevice.current.userInterfaceIdiom == .pad else { throw XCTSkip("iPad only") }
+        let (app, folder) = try launch()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        XCTAssertTrue(app.staticTexts["next-name"].waitForExistence(timeout: 20))
+        sleep(4)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try Data().write(to: folder.appendingPathComponent("landscape-ready"))
+        sleep(25)
     }
 }
