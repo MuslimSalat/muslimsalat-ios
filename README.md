@@ -2,30 +2,103 @@
 
 Follows `../SPEC.md`.
 
-## Status (6 December 2026)
+## Status
 
-Step 1, design: published for approval, no app code yet.
-Mockups and feature list: https://claude.ai/artifact/H8AwvP2Rv2XXsJakGDZqjU
-Includes the update states of SPEC §7 (update available, please update, notice).
-
-Open decisions (waiting for the owner):
-
-1. Bundle id `com.muslimsalat.app` (+ `.widgets`, App Group `group.com.muslimsalat.app`).
-2. Notification clip: ~18 s (adhan.mp3 8.9–26.7 s, ends at a pause) instead of 30 s.
-3. Imsak equal to Fajr (most countries): one row, one alert.
-4. A Fajr adhan recording with "as-salatu khayrun min an-nawm".
-5. Opt-in "Ring even on silent" with iOS 26 AlarmKit: add to v1 or not.
-6. iPad "Coming days" table: keep or drop.
-7. "Update while travelling" switch (off by default, needs Always location) so a move is picked up without opening the app.
+Design approved on 6 December 2026 (below). Building the app.
 
 ## Design sources
 
-`design/*.py` generate the mockup boards (`python3 design/build.py`, output in `design/root/`, not committed).
+`design/*.py` generate the mockup boards (`python3 -B design/build.py`, output in `design/root/`, not committed); `python3 -B design/export.py` renders them to `docs/design/`.
 
 ## Build notes
 
 - Update check: `/api/apps.json` (SPEC §7) is not deployed yet; build against a local v5 or a fixture.
 - The iOS API key is live (confirmed 6 December 2026).
 - Local mosque matching (SPEC §2): send no `method` and no `asr` unless the user picked one; never store `prayer_method_id` and resend it; refetch after ~5 km or another city; show "Times: <prayer_method_name>" on home and settings.
-- When the design is approved (SPEC §6): add "## Approved design" here with the date, artifact link, approved feature list, every decision with the owner's answer, and one rendered and checked PNG per board in `docs/design/`, shown here. Later re-approvals get new dated entries.
+- A later re-approval gets a new dated entry under "Approved design"; never overwrite an earlier one.
 - Support (SPEC §8): Settings → About → "Support MuslimSalat", four consumable StoreKit 2 tips (`<bundle id>.tip3/.tip10/.tip25/.tip50`; $2.99/$9.99/$24.99/$49.99), exact wording from §8, unlock nothing, behind `SUPPORT_ENABLED`, section hidden if no product loads; handle pending and failed purchases and finish every transaction; declare purchases in the privacy label and policy; sandbox testing only. App Store Connect agreement, tax, banking and product creation are the owner's.
+
+## Approved design
+
+### 6 December 2026
+
+Approved by the owner ("Approve, all proposals"). Design: https://claude.ai/artifact/H8AwvP2Rv2XXsJakGDZqjU
+
+#### Feature list as approved
+
+- **Today:** next prayer as the hero (name, time, live countdown, the day drawn as an arch); current prayer in gold, past ones dimmed; Friday Dhuhr reads Jumu'ah; after Isha the hero is tomorrow's Fajr; Gregorian and Hijri date; times in the place's own time zone; "Times: <mosque>" line.
+- **Alerts:** each prayer Adhan, Chime, Vibrate, Silent or Off, plus "set all"; adhan by default for the five prayers; sunrise off (silent notice optional); pre-prayer reminder off/5/10/15/20/30; Time Sensitive with Stop and Play full adhan; scheduled from saved times, topped up at launch and in the background, under iOS's 64 limit.
+- **Qibla:** the website's astrolabe dial, true north, turn left/right, gold glow and haptic when facing, calibration and hold-flat hints, bearing and distance when there is no compass.
+- **Ramadan:** turns itself on and off; banner and day counter; Suhoor reminder (30 min before Imsak; off/15/30/45/60), never an adhan; Imsak "stop eating soon / Fajr ends suhoor"; Iftar is the Maghrib adhan, one alert; Hijri adjustment -2..+2.
+- **Place and calculation:** automatic location, city search, saved places; "Automatic: my local mosque" by default; a chosen method (or Asr) replaces it, with a note; Asr Automatic, Standard or Hanafi; refetch after about 5 km or another city.
+- **Offline:** this month saved, next month near month's end; alerts never need the network; refetch on new place, method, Asr, month or time zone.
+- **iPhone and iPad surfaces:** Home Screen widgets (small, medium, large); Lock Screen widgets (inline, circular, rectangular); Live Activity and Dynamic Island countdown; iPad two columns with a Coming days table; App Group shared with a later watch app.
+- **Updates (SPEC 7):** silent refetch on new data; dismissible "Update available" once per version; "Please update" that never blocks; notices once.
+- **Support (SPEC 8):** Settings, About, "Support MuslimSalat": four optional consumable tips ($2.99, $9.99, $24.99, $49.99) that unlock nothing.
+- **Display and general:** 12/24 hour; System/Light/Dark; follows the system language, reusing the website's translations where they fit; Dynamic Type, VoiceOver, Reduce Motion; no account, ads or tracking.
+
+#### Decisions
+
+| # | Question | Owner's answer |
+|---|---|---|
+| 1 | Bundle id | `com.muslimsalat.app` (widgets `.widgets`, App Group `group.com.muslimsalat.app`, tips `.tip3 .tip10 .tip25 .tip50`) |
+| 2 | Notification clip length | About 18 s, ending at a natural pause |
+| 3 | Imsak equal to Fajr | One row, one alert |
+| 4 | Fajr recording with "as-salatu khayrun min an-nawm" | Use the one recording until a Fajr recording is supplied; keep the slot ready (not yet supplied) |
+| 5 | "Ring even on silent" (iOS 26 alarms) | Left out of version 1 |
+| 6 | iPad "Coming days" table | Keep |
+| 7 | "Update while travelling" (Always location) | Include, off by default |
+
+#### Boards
+
+**Overview and feature list**
+
+![Overview and feature list](docs/design/Main.png)
+
+**First-run setup**
+
+![First-run setup](docs/design/FirstRun.png)
+
+**Today**
+
+![Today](docs/design/Today.png)
+
+**Ramadan mode**
+
+![Ramadan mode](docs/design/Ramadan.png)
+
+**Adhan and notifications**
+
+![Adhan and notifications](docs/design/Adhan.png)
+
+**Qibla**
+
+![Qibla](docs/design/Qibla.png)
+
+**Settings**
+
+![Settings](docs/design/Settings.png)
+
+**Location search**
+
+![Location search](docs/design/Location.png)
+
+**Errors and offline**
+
+![Errors and offline](docs/design/States.png)
+
+**Widgets, Lock Screen, Dynamic Island**
+
+![Widgets, Lock Screen, Dynamic Island](docs/design/Surfaces.png)
+
+**iPad**
+
+![iPad](docs/design/iPad.png)
+
+**Updates**
+
+![Updates](docs/design/Updates.png)
+
+**Support**
+
+![Support](docs/design/Support.png)
