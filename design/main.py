@@ -13,6 +13,7 @@ BOARDS = [  # file, title, w, h
     ("Surfaces.dc.html", "Widgets, Lock Screen, Dynamic Island", 1856, 1300),
     ("iPad.dc.html", "iPad", 2212, 1640),
     ("Updates.dc.html", "Updates", width_for(4), 1360),
+    ("Support.dc.html", "Support", width_for(4), 1360),
 ]
 
 
@@ -42,6 +43,7 @@ def main():
     c1 = [
         card("Today", ["Next prayer as the hero: name, time, live countdown, the day drawn as an arch", "Current prayer in gold, past prayers dimmed; Friday Dhuhr reads Jumu'ah; after Isha the hero is tomorrow's Fajr", "Gregorian and Hijri date; times always in the chosen place's own time zone"]),
         card("Alerts", ["Each prayer: Adhan, Chime, Vibrate, Silent or Off, plus one switch to set all", "Defaults: adhan for Fajr, Dhuhr, Asr, Maghrib and Isha; Sunrise off (silent notice optional), never an adhan", "Pre-prayer reminder: off, 5, 10, 15, 20 or 30 minutes", "Time Sensitive notifications with Stop and Play full adhan", "Scheduled on the phone from saved times; topped up at every launch and in the background; stays under iOS's limit of 64 waiting notifications"]),
+        card("Support (Settings, About)", ["Four optional tips as in-app purchases: $2.99, $9.99, $24.99, $49.99; they unlock nothing", "Hidden if the App Store returns no product; never on the home screen or in notifications", "Yours to do in App Store Connect: Paid Apps agreement, tax, banking and the four products (I prepare ids, names, descriptions, screenshots)", "Purchases are declared in the privacy label and policy"]),
         card("Qibla", ["The website's astrolabe dial, true north from the iPhone compass", "Turn left or right guidance, gold glow and a tap of haptics when facing", "Calibration and hold-flat hints; bearing and distance to Makkah when there is no compass"]),
     ]
     c2 = [
@@ -54,10 +56,10 @@ def main():
     c3 = [
         card("iPhone and iPad surfaces", ["Home Screen widgets: small, medium, large", "Lock Screen widgets: inline, circular, rectangular", "Live Activity and Dynamic Island countdown to the next prayer", "iPad: two columns, both orientations, Split View", "Shared App Group, so the Apple Watch app can join this project later"]),
         card("What iOS does not allow (the app says so)", ["A notification sound can last 30 seconds at most. At prayer time you hear the opening of the adhan; tap it, or have the app open, for the full adhan", "The silent switch mutes notification sounds. Focus lets them through only if Time Sensitive is allowed", "A Live Activity starts while the app is open (switch in Settings) and iOS ends it after 8 hours. Scheduling the next one ahead on iOS 26 will be tried during the build", "iPad cannot vibrate, so Vibrate is hidden there"]),
-        card("Please decide", ["Bundle id <b>com.muslimsalat.app</b> (widgets: com.muslimsalat.app.widgets, group: group.com.muslimsalat.app). OK?", "Notification clip: the first <b>18 seconds</b> of adhan, ending at a natural pause, rather than 30 seconds cut mid-phrase. OK?", "The API gives Imsak equal to Fajr in most countries (10 minutes earlier only in 15, such as Malaysia and Saudi Arabia). Design: show one row and send one alert when they are equal. OK?", "Fajr adhan: can you supply a recording with <i>as-salatu khayrun min an-nawm</i>? Until then Fajr uses the one recording, with a slot ready.", "Add an opt-in <b>Ring even on silent</b> for adhan using iOS 26 alarms, or leave it out of version 1? (Left out in these screens.)", "iPad shows a <b>Coming days</b> table in the spare space. Keep or drop?", "<b>Update while travelling</b>: an optional switch, off by default, asking for Always location so alerts follow you without opening the app. OK?"], num=True),
+        card("Please decide", ["Bundle id <b>com.muslimsalat.app</b> (widgets: com.muslimsalat.app.widgets, group: group.com.muslimsalat.app; tips: com.muslimsalat.app.tip3, .tip10, .tip25, .tip50). OK?", "Notification clip: the first <b>18 seconds</b> of adhan, ending at a natural pause, rather than 30 seconds cut mid-phrase. OK?", "The API gives Imsak equal to Fajr in most countries (10 minutes earlier only in 15, such as Malaysia and Saudi Arabia). Design: show one row and send one alert when they are equal. OK?", "Fajr adhan: can you supply a recording with <i>as-salatu khayrun min an-nawm</i>? Until then Fajr uses the one recording, with a slot ready.", "Add an opt-in <b>Ring even on silent</b> for adhan using iOS 26 alarms, or leave it out of version 1? (Left out in these screens.)", "iPad shows a <b>Coming days</b> table in the spare space. Keep or drop?", "<b>Update while travelling</b>: an optional switch, off by default, asking for Always location so alerts follow you without opening the app. OK?"], num=True),
     ]
     cols = "".join(f'<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:20px">{"".join(c)}</div>' for c in (c1, c2, c3))
-    foot = '<p style="margin:0;font:15px/1.5 -apple-system,Inter,sans-serif;color:#4B473F">Screens below: first run, Today, Ramadan, adhan and notifications, Qibla, Settings, location search, errors and offline, widgets and Dynamic Island, iPad, updates.</p>'
+    foot = '<p style="margin:0;font:15px/1.5 -apple-system,Inter,sans-serif;color:#4B473F">Screens below: first run, Today, Ramadan, adhan and notifications, Qibla, Settings, location search, errors and offline, widgets and Dynamic Island, iPad, updates, support.</p>'
     page("Main.dc.html", "MuslimSalat iOS overview", 1856, 1700, head + f'<div style="display:flex;gap:24px;align-items:flex-start">{cols}</div>' + foot)
 
 

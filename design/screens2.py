@@ -169,14 +169,54 @@ def updates_board():
     a = home(update_banner(t, "download", "Update available", "Version 1.1.0. Sample message from the server.", "Open App Store", "Not now"))
     b = home(update_banner(t, "warn", "Please update", "This version has a fault that matters. Your times and alerts keep working.", "Open App Store", kind="warn"))
     c = home(update_banner(t, "info", "Notice", "Sample notice sent by muslimsalat.com to every app.", "Read more", "Dismiss"))
-    d = screen(nav(t, "About", "Display and general") +
-               f'<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0"><img src="{IMG["icon"]}" alt="" style="width:92px;height:92px;border-radius:21px"><div style="font:600 24px {SERIF}">MuslimSalat</div><div style="font-size:13px;color:{t["muted"]}">Version 1.0.0</div></div>' +
-               group(t, [("Update available", "1.1.0", "chev", "Opens the App Store", "download")]) +
-               group(t, [("Times and methods", "Checked today", "none", "Refreshed by themselves when they change on the server"), ("How times are calculated", "", "chev", "muslimsalat.com"), ("Privacy policy", "", "chev")]),
-               t, "settings", gap=14)
+    d = about_screen(t, group(t, [("Update available", "1.1.0", "chev", "Opens the App Store", "download")]))
     inner = heading("Updates", "The app asks muslimsalat.com at launch and once a day. New times or methods are fetched and every alert rescheduled silently, with no app update and nothing to tap. One banner at a time, and never a push notification. If the check fails, nothing is shown.") + row(
         phone(a, t, "New version", "Shown once per version. “Not now” dismisses it; it stays listed under About."),
         phone(b, t, "Please update (below the minimum)", "Returns on every launch until updated. Never blocks prayer times or alerts."),
         phone(c, t, "Notice", "Shown once for each notice. “Read more” appears only when it has a link."),
         phone(d, t, "About", "iOS apps cannot update themselves: the buttons open the App Store page."))
     page("Updates.dc.html", "Update states", width_for(4), 1360, inner)
+
+
+def about_screen(t, extra_group="", version="1.0.0"):
+    return screen(nav(t, "About", "Display and general") +
+                  f'<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0"><img src="{IMG["icon"]}" alt="" style="width:92px;height:92px;border-radius:21px"><div style="font:600 24px {SERIF}">MuslimSalat</div><div style="font-size:13px;color:{t["muted"]}">Version {version}</div></div>' +
+                  extra_group +
+                  group(t, [("Support MuslimSalat", "", "chev", "Optional. Every feature is free.", "heart")]) +
+                  group(t, [("Times and methods", "Checked today", "none", "Refreshed by themselves when they change on the server"), ("How times are calculated", "", "chev", "muslimsalat.com"), ("Credits", "", "chev"), ("Privacy policy", "", "chev")]),
+                  t, "settings", gap=12)
+
+
+def support_screen(t, state=""):
+    def tip(price, on=True):
+        if not on:
+            return f'<button disabled style="min-height:60px;border-radius:16px;border:1px dashed {t["line"]};background:transparent;color:{t["dim"]};font:600 20px {SANS}">{price}</button>'
+        return f'<button style="min-height:60px;border-radius:16px;border:1px solid {t["goldline"]};background:{t["goldsoft"]};color:{t["goldt"]};font:700 20px {SANS}">{price}</button>'
+    last = state != "partial"
+    grid = f'<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%">{tip("$2.99")}{tip("$9.99")}{tip("$24.99")}{tip("$49.99", last)}</div>'
+    msg = ""
+    if state == "thanks":
+        msg = note_box(t, "<span><b>Thank you for your support.</b></span>", "check", "ok")
+    if state == "partial":
+        msg = note_box(t, "<span>Waiting for approval of your purchase. There is nothing more to do.</span>", "clock", "gold")
+    if msg:
+        msg = f'<div style="width:100%;text-align:left">{msg}</div>'
+    back = f'<button style="align-self:flex-start;display:flex;align-items:center;gap:2px;background:none;border:0;padding:0;min-height:44px;color:{t["goldt"]};font:500 16px {SANS}">{ic("back", 20)}<span>About</span></button>'
+    heart = f'<svg width="76" height="76" viewBox="0 0 24 24" fill="{t["gold"]}" aria-hidden="true" style="flex:none"><path d="{HEART}"/></svg>'
+    return screen(back + f'<div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:8px 6px">{heart}'
+                  f'<h3 style="margin:0;font:600 28px/1.2 {SERIF}">Support MuslimSalat</h3>'
+                  f'<p style="margin:0;font-size:16px">MuslimSalat is free, with no ads, and we hope to keep it that way.</p>'
+                  f'<p style="margin:0;font-size:15px;color:{t["muted"]}">If it helps you pray on time, you can optionally support its upkeep and improvement.</p>'
+                  f'{msg}{grid}'
+                  f'<p style="margin:0;font-size:13px;color:{t["muted"]}">Your support is entirely optional. Every feature stays free whether or not you contribute.</p></div>',
+                  t, "settings", gap=6)
+
+
+def support_board():
+    t = D
+    inner = heading("Support", "Only in Settings, About. Four optional tips through the App Store (in-app purchase). They unlock nothing, and nothing else in the app asks for money. Prices shown are US; the App Store gives each country its own.") + row(
+        phone(about_screen(t), t, "About", "The Support row is hidden if the App Store returns no product."),
+        phone(support_screen(t), t, "Support"),
+        phone(support_screen(t, "thanks"), t, "After a tip", "A short thank-you. A failed purchase says it did not go through; a cancelled one says nothing."),
+        phone(support_screen(t, "partial"), t, "Pending, and a missing product", "Ask to Buy waits for approval. A product that did not load shows its price greyed out."))
+    page("Support.dc.html", "Support screens", width_for(4), 1360, inner)

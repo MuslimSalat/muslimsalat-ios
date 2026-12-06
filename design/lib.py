@@ -30,6 +30,8 @@ def svg(path, size=22, color="currentColor", sw=1.8):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none">{path}</svg>')
 
 
+HEART = "M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.100-8 11-8 11z"
+
 P = {
     "adhan": '<path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>',
     "chime": '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',
@@ -53,6 +55,7 @@ P = {
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     "play": '<path d="M8 5l11 7-11 7z"/>',
     "stop": '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+    "heart": '<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.100-8 11-8 11z"/>',
     "download": '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
 }
 
