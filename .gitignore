@@ -1,3 +1,8 @@
 design/root/
 __pycache__/
 .DS_Store
+xcuserdata/
+.build/
+.swiftpm/
+DerivedData/
+build/

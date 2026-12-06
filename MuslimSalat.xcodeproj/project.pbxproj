@@ -1,0 +1,615 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 77;
+	"objects" = {
+		"0E4B4F94DD40160FB75F2E70" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "219716F383A28AFE27CB2030";
+		};
+		"1755E5DE48CA552E1FA28B1D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "531E683C61C874129071C685";
+			"settings" = {
+				"ATTRIBUTES" = (
+					"RemoveHeadersOnCopy",
+				);
+			};
+		};
+		"8C0389327DC2098FC1BEEEE3" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "9B8D2FAB51DC23A89F45780F";
+		};
+		"C5779B16C42CC6DA02D4DFD6" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "08AE93A39D013DCCD2AA3A90";
+		};
+		"E5C7D8F7A71333E9314CBFB7" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "0232775A48E301E296E66AC7";
+		};
+		"A130DF2CB77863B002D439D3" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "AC73227AD4E5C27E7EDEA46D";
+			"remoteInfo" = "MuslimSalat";
+		};
+		"C7AC7FD8D2964CB71CB37CED" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "FD5E8E6F7C0D3B2FD9827ADB";
+			"remoteInfo" = "MuslimSalatWidgets";
+		};
+		"1A178036B4E716EF8B66C71F" = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"dstPath" = "";
+			"dstSubfolderSpec" = 13;
+			"files" = (
+				"1755E5DE48CA552E1FA28B1D",
+			);
+			"name" = "Embed Foundation Extensions";
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"10124863FFC70A48CA486B2C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Widgets-Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"10E09E884361980F472ACC6C" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"path" = "Tips.storekit";
+			"sourceTree" = "<group>";
+		};
+		"1E3C760226C200CF24A86DE9" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper";
+			"path" = "MuslimSalatKit";
+			"sourceTree" = "<group>";
+		};
+		"2C1017EDCB7909831894986A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "App-Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"531E683C61C874129071C685" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.app-extension";
+			"includeInIndex" = 0;
+			"path" = "MuslimSalatWidgets.appex";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"9F358B13F44DE59E1E33F607" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "MuslimSalat.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"C2A0693A7C027763CDE14DAD" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"path" = "Widgets.entitlements";
+			"sourceTree" = "<group>";
+		};
+		"D0EFD2ED6DA54B154E062473" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"path" = "App.entitlements";
+			"sourceTree" = "<group>";
+		};
+		"EC279708493ABA524BC3ACB3" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = 0;
+			"path" = "MuslimSalatUITests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"6848D4F71A85F094641ACD18" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "App";
+			"sourceTree" = "<group>";
+		};
+		"8EA65C603DA123B5B8F1B5EA" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "Shared";
+			"sourceTree" = "<group>";
+		};
+		"C16B1ED880FF43987CC65CBB" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "Widgets";
+			"sourceTree" = "<group>";
+		};
+		"E73AE0432A77FA050E02CDEA" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "UITests";
+			"sourceTree" = "<group>";
+		};
+		"12DF97CCE8DF4EDA7FA1DDFA" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"DC947905E7ACA7DA64F3A3E2" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"E5C7D8F7A71333E9314CBFB7",
+				"0E4B4F94DD40160FB75F2E70",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"EFFC6E5378E38D1C235A7874" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"8C0389327DC2098FC1BEEEE3",
+				"C5779B16C42CC6DA02D4DFD6",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"B12E2C6A612204367B8B4BCC" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"6848D4F71A85F094641ACD18",
+				"8EA65C603DA123B5B8F1B5EA",
+				"C16B1ED880FF43987CC65CBB",
+				"E73AE0432A77FA050E02CDEA",
+				"BA5BB2C397D469D3B14E5684",
+				"1E3C760226C200CF24A86DE9",
+				"FE09FC8ADF379301B19F0D84",
+			);
+			"sourceTree" = "<group>";
+		};
+		"BA5BB2C397D469D3B14E5684" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"2C1017EDCB7909831894986A",
+				"10124863FFC70A48CA486B2C",
+				"D0EFD2ED6DA54B154E062473",
+				"C2A0693A7C027763CDE14DAD",
+				"10E09E884361980F472ACC6C",
+			);
+			"path" = "Config";
+			"sourceTree" = "<group>";
+		};
+		"FE09FC8ADF379301B19F0D84" = {
+			"isa" = "PBXGroup";
+			"children" = (
+				"9F358B13F44DE59E1E33F607",
+				"531E683C61C874129071C685",
+				"EC279708493ABA524BC3ACB3",
+			);
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"5809000452FD68E415F2A433" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "AB4C8F5006CE4FE8F0AB9EF1";
+			"buildPhases" = (
+				"34F365EAE3D50056E6668ED6",
+				"12DF97CCE8DF4EDA7FA1DDFA",
+				"DE4EDFFC70CBCFB9C8F0BFA3",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"D0768A434646F2423C48549F",
+			);
+			"fileSystemSynchronizedGroups" = (
+				"E73AE0432A77FA050E02CDEA",
+			);
+			"name" = "MuslimSalatUITests";
+			"packageProductDependencies" = (
+			);
+			"productName" = "MuslimSalatUITests";
+			"productReference" = "EC279708493ABA524BC3ACB3";
+			"productType" = "com.apple.product-type.bundle.ui-testing";
+		};
+		"AC73227AD4E5C27E7EDEA46D" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "1BECA41C6B25368FB633AC49";
+			"buildPhases" = (
+				"32A15636C8614B833E52A84E",
+				"EFFC6E5378E38D1C235A7874",
+				"A75B4B7476CBEC28C05411AE",
+				"1A178036B4E716EF8B66C71F",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"A704F6602ADF71229ABD4208",
+			);
+			"fileSystemSynchronizedGroups" = (
+				"6848D4F71A85F094641ACD18",
+				"8EA65C603DA123B5B8F1B5EA",
+			);
+			"name" = "MuslimSalat";
+			"packageProductDependencies" = (
+				"9B8D2FAB51DC23A89F45780F",
+				"08AE93A39D013DCCD2AA3A90",
+			);
+			"productName" = "MuslimSalat";
+			"productReference" = "9F358B13F44DE59E1E33F607";
+			"productType" = "com.apple.product-type.application";
+		};
+		"FD5E8E6F7C0D3B2FD9827ADB" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "D32D2CC61E3F54325214CF2D";
+			"buildPhases" = (
+				"880060E533D7370DB2126C40",
+				"DC947905E7ACA7DA64F3A3E2",
+				"46CD3BA81C13A9F629DB470A",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"fileSystemSynchronizedGroups" = (
+				"C16B1ED880FF43987CC65CBB",
+				"8EA65C603DA123B5B8F1B5EA",
+			);
+			"name" = "MuslimSalatWidgets";
+			"packageProductDependencies" = (
+				"0232775A48E301E296E66AC7",
+				"219716F383A28AFE27CB2030",
+			);
+			"productName" = "MuslimSalatWidgets";
+			"productReference" = "531E683C61C874129071C685";
+			"productType" = "com.apple.product-type.app-extension";
+		};
+		"98F54143AB4E86B28C3AFEE0" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"BuildIndependentTargetsInParallel" = 1;
+				"LastSwiftUpdateCheck" = 2720;
+				"LastUpgradeCheck" = 2720;
+				"TargetAttributes" = {
+					"5809000452FD68E415F2A433" = {
+						"TestTargetID" = "AC73227AD4E5C27E7EDEA46D";
+					};
+				};
+			};
+			"buildConfigurationList" = "3D29D9F3A882C4202964FB56";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = (
+				"en",
+				"Base",
+				"am",
+				"ar",
+				"az",
+				"bn",
+				"bs",
+				"ckb",
+				"de",
+				"es",
+				"fa",
+				"fil",
+				"fr",
+				"gu",
+				"ha",
+				"hi",
+				"id",
+				"it",
+				"ja",
+				"kk",
+				"ko",
+				"ml",
+				"ms",
+				"nl",
+				"pnb",
+				"ps",
+				"pt",
+				"ru",
+				"sd",
+				"so",
+				"sq",
+				"sw",
+				"ta",
+				"tg",
+				"th",
+				"tr",
+				"ur",
+				"uz",
+				"yo",
+				"zh",
+			);
+			"mainGroup" = "B12E2C6A612204367B8B4BCC";
+			"minimizedProjectReferenceProxies" = 1;
+			"packageReferences" = (
+				"4FF15B936B8851E2CAA578B9",
+			);
+			"preferredProjectObjectVersion" = 77;
+			"productRefGroup" = "FE09FC8ADF379301B19F0D84";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"AC73227AD4E5C27E7EDEA46D",
+				"FD5E8E6F7C0D3B2FD9827ADB",
+				"5809000452FD68E415F2A433",
+			);
+		};
+		"46CD3BA81C13A9F629DB470A" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A75B4B7476CBEC28C05411AE" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"DE4EDFFC70CBCFB9C8F0BFA3" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"32A15636C8614B833E52A84E" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"34F365EAE3D50056E6668ED6" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"880060E533D7370DB2126C40" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A704F6602ADF71229ABD4208" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "FD5E8E6F7C0D3B2FD9827ADB";
+			"targetProxy" = "C7AC7FD8D2964CB71CB37CED";
+		};
+		"D0768A434646F2423C48549F" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "AC73227AD4E5C27E7EDEA46D";
+			"targetProxy" = "A130DF2CB77863B002D439D3";
+		};
+		"286A6B0B3386D1C05B051004" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.muslimsalat.app.widgets";
+				"INFOPLIST_FILE" = "Config/Widgets-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/Widgets.entitlements";
+				"SKIP_INSTALL" = "YES";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME" = "LaunchBackground";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		"4E74312DBBD620AE1CB5D771" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"LOCALIZATION_PREFERS_STRING_CATALOGS" = "YES";
+				"MARKETING_VERSION" = "1.0.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"DEVELOPMENT_TEAM" = "";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"VALIDATE_PRODUCT" = "YES";
+			};
+		};
+		"7E5C38F5C8796FFCCDA3B1C8" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.muslimsalat.app.uitests";
+				"TEST_TARGET_NAME" = "MuslimSalat";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+			};
+		};
+		"7F3B28DC6D26C81B0F94799B" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.muslimsalat.app.widgets";
+				"INFOPLIST_FILE" = "Config/Widgets-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/Widgets.entitlements";
+				"SKIP_INSTALL" = "YES";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME" = "LaunchBackground";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+		};
+		"855D4B0C75ECD556474FD8F5" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"ALWAYS_SEARCH_USER_PATHS" = "NO";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"LOCALIZATION_PREFERS_STRING_CATALOGS" = "YES";
+				"MARKETING_VERSION" = "1.0.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"DEVELOPMENT_TEAM" = "";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"GCC_OPTIMIZATION_LEVEL" = "0";
+			};
+		};
+		"8DE904344BA07AEAEF6A6C93" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.muslimsalat.app";
+				"INFOPLIST_FILE" = "Config/App-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/App.entitlements";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"ENABLE_PREVIEWS" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+		};
+		"C0D6EC9772A3DAF3EDA82684" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.muslimsalat.app.uitests";
+				"TEST_TARGET_NAME" = "MuslimSalat";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+			};
+		};
+		"E26CB95594F2D3596F2CF303" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.muslimsalat.app";
+				"INFOPLIST_FILE" = "Config/App-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/App.entitlements";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = "AccentColor";
+				"ENABLE_PREVIEWS" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+		};
+		"1BECA41C6B25368FB633AC49" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"8DE904344BA07AEAEF6A6C93",
+				"E26CB95594F2D3596F2CF303",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"3D29D9F3A882C4202964FB56" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"855D4B0C75ECD556474FD8F5",
+				"4E74312DBBD620AE1CB5D771",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"AB4C8F5006CE4FE8F0AB9EF1" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"C0D6EC9772A3DAF3EDA82684",
+				"7E5C38F5C8796FFCCDA3B1C8",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"D32D2CC61E3F54325214CF2D" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"286A6B0B3386D1C05B051004",
+				"7F3B28DC6D26C81B0F94799B",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"4FF15B936B8851E2CAA578B9" = {
+			"isa" = "XCLocalSwiftPackageReference";
+			"relativePath" = "MuslimSalatKit";
+		};
+		"0232775A48E301E296E66AC7" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"productName" = "MuslimSalatKit";
+		};
+		"08AE93A39D013DCCD2AA3A90" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"productName" = "MuslimSalatUI";
+		};
+		"219716F383A28AFE27CB2030" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"productName" = "MuslimSalatUI";
+		};
+		"9B8D2FAB51DC23A89F45780F" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"productName" = "MuslimSalatKit";
+		};
+	};
+	"rootObject" = "98F54143AB4E86B28C3AFEE0";
+}

@@ -1,0 +1,72 @@
+{
+  "identifier": "A1B2C3D4",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "B6A185CF",
+      "localizations": [
+        {
+          "description": "Supports the upkeep of MuslimSalat. Unlocks nothing.",
+          "displayName": "Small tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.muslimsalat.app.tip3",
+      "referenceName": "Small tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "BB9715AD",
+      "localizations": [
+        {
+          "description": "Supports the upkeep of MuslimSalat. Unlocks nothing.",
+          "displayName": "Tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.muslimsalat.app.tip10",
+      "referenceName": "Tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "24.99",
+      "familyShareable": false,
+      "internalID": "11C0119D",
+      "localizations": [
+        {
+          "description": "Supports the upkeep of MuslimSalat. Unlocks nothing.",
+          "displayName": "Generous tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.muslimsalat.app.tip25",
+      "referenceName": "Generous tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "19774973",
+      "localizations": [
+        {
+          "description": "Supports the upkeep of MuslimSalat. Unlocks nothing.",
+          "displayName": "Great tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.muslimsalat.app.tip50",
+      "referenceName": "Great tip",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {},
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
