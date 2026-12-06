@@ -58,6 +58,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     /// nil = "Automatic: my local mosque": no `method` is sent.
     public var methodID: String?
     public var methodName: String?
+    /// The local mosque's name the server last answered with on Automatic, to say what a choice replaces.
+    public var automaticMethodName: String?
     public var asr: AsrChoice = .automatic
     public var modes: [String: AlertMode] = [:]
     public var preReminders: [String: Int] = [:]
@@ -153,6 +155,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         read(.recentPlaces, &recentPlaces)
         methodID = try? c.decodeIfPresent(String.self, forKey: .methodID)
         methodName = try? c.decodeIfPresent(String.self, forKey: .methodName)
+        automaticMethodName = try? c.decodeIfPresent(String.self, forKey: .automaticMethodName)
         read(.asr, &asr)
         read(.modes, &modes)
         read(.preReminders, &preReminders)

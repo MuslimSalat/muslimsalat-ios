@@ -24,6 +24,20 @@ public struct PlannedAlert: Equatable, Sendable, Identifiable {
     public var isIftar = false
     public var isJumuah = false
 
+    public init(id: String, fireDate: Date, kind: Kind, mode: AlertMode, day: LocalDay, eventTime: Date, imsak: Date?, fajr: Date,
+                isIftar: Bool = false, isJumuah: Bool = false) {
+        self.id = id
+        self.fireDate = fireDate
+        self.kind = kind
+        self.mode = mode
+        self.day = day
+        self.eventTime = eventTime
+        self.imsak = imsak
+        self.fajr = fajr
+        self.isIftar = isIftar
+        self.isJumuah = isJumuah
+    }
+
     /// Only the five prayers can ever play the adhan.
     public var playsAdhan: Bool {
         if case .prayer(let p) = kind { return p.isPrayer && mode == .adhan }
