@@ -14,8 +14,10 @@ struct WidgetGallery: View {
                 VStack(spacing: 14) {
                     HStack(spacing: 14) {
                         tile(SmallPrayerView(s), 170, 170)
-                        tile(SmallPrayerView(s), 170, 170, light: true)
+                        astrolabe(SmallAstrolabeView(s), 170, 170)
                     }
+                    astrolabe(MediumAstrolabeView(s), 364, 170)
+                    astrolabe(LargeAstrolabeView(s), 364, 382)
                     tile(MediumPrayerView(s), 364, 170)
                     tile(LargePrayerView(s), 364, 382)
                     VStack(spacing: 12) {
@@ -35,10 +37,17 @@ struct WidgetGallery: View {
         .background(Color(hex: 0x3A4470))
     }
 
-    private func tile<V: View>(_ view: V, _ w: CGFloat, _ h: CGFloat, light: Bool = false) -> some View {
+    private func tile<V: View>(_ view: V, _ w: CGFloat, _ h: CGFloat) -> some View {
         view.padding(16).frame(width: w, height: h)
             .background(Theme.background, in: RoundedRectangle(cornerRadius: 24))
-            .environment(\.colorScheme, light ? .light : .dark)
+            .environment(\.colorScheme, .dark)
+    }
+
+    private func astrolabe<V: View>(_ view: V, _ w: CGFloat, _ h: CGFloat) -> some View {
+        view.frame(width: w, height: h)
+            .background(Theme.night, in: RoundedRectangle(cornerRadius: 24))
+            .clipShape(RoundedRectangle(cornerRadius: 24))
+            .environment(\.colorScheme, .dark)
     }
 }
 #endif

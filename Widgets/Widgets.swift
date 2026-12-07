@@ -7,6 +7,7 @@ import MuslimSalatUI
 struct MuslimSalatWidgetBundle: WidgetBundle {
     var body: some Widget {
         PrayerTimesWidget()
+        AstrolabeWidget()
         PrayerLiveActivity()
     }
 }
@@ -24,6 +25,58 @@ struct PrayerTimesWidget: Widget {
     }
 }
 
+/// The astrolabe clock, a second widget to add beside the plain one.
+struct AstrolabeWidget: Widget {
+    var body: some WidgetConfiguration {
+        // Each entry draws the whole instrument, so plan half a day at a time.
+        StaticConfiguration(kind: "com.muslimsalat.app.astrolabe", provider: PrayerProvider(hours: 12)) { entry in
+            AstrolabeEntryView(entry: entry)
+        }
+        .configurationDisplayName("Astrolabe")
+        .description("The prayer astrolabe, with the next prayer and its countdown.")
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .contentMarginsDisabled()
+    }
+}
+
+struct AstrolabeEntryView: View {
+    @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var mode
+    let entry: PrayerEntry
+
+    var body: some View {
+        Group {
+            if case .times(let snapshot) = entry.content {
+                if mode == .fullColor {
+                    switch family {
+                    case .systemMedium: MediumAstrolabeView(snapshot)
+                    case .systemLarge: LargeAstrolabeView(snapshot)
+                    default: SmallAstrolabeView(snapshot)
+                    }
+                } else {
+                    // A tinted Home Screen would flatten the brass to one blob: show the plain layout.
+                    Group {
+                        switch family {
+                        case .systemMedium: MediumPrayerView(snapshot)
+                        case .systemLarge: LargePrayerView(snapshot)
+                        default: SmallPrayerView(snapshot)
+                        }
+                    }
+                    .padding(16)
+                }
+            } else {
+                Text(entry.content.message ?? "")
+                    .font(.system(size: 14))
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Theme.ink)
+                    .padding(16)
+            }
+        }
+        .environment(\.colorScheme, .dark)
+        .containerBackground(for: .widget) { Theme.night }
+    }
+}
+
 struct PrayerEntry: TimelineEntry {
     let date: Date
     let content: PrayerContent
@@ -31,6 +84,8 @@ struct PrayerEntry: TimelineEntry {
 }
 
 struct PrayerProvider: TimelineProvider {
+    var hours: Double = 36
+
     func placeholder(in context: Context) -> PrayerEntry { Sample.entry(at: .now) }
 
     func getSnapshot(in context: Context, completion: @escaping (PrayerEntry) -> Void) {
@@ -49,7 +104,7 @@ struct PrayerProvider: TimelineProvider {
         guard let cache = store.cache else {
             return completion(Timeline(entries: [PrayerEntry(date: now, content: .noPlace, theme: settings.theme)], policy: .after(now + 3600)))
         }
-        let entries = Moments.upcoming(timetable: cache.timetable, settings: settings, from: now).map {
+        let entries = Moments.upcoming(timetable: cache.timetable, settings: settings, from: now, hours: hours).map {
             PrayerEntry(date: $0, content: PrayerContent(cache: cache, settings: settings, at: $0), theme: settings.theme)
         }
         completion(Timeline(entries: entries, policy: .atEnd))
@@ -82,14 +137,8 @@ struct PrayerEntryView: View {
     @Environment(\.colorScheme) private var system
     let entry: PrayerEntry
 
-    /// The theme chosen in the app wins over the system's.
-    private var scheme: ColorScheme {
-        switch entry.theme {
-        case .system: system
-        case .light: .light
-        case .dark: .dark
-        }
-    }
+    /// Widgets wear the brand's night navy, unless Light is chosen in the app.
+    private var scheme: ColorScheme { entry.theme == .light ? .light : .dark }
 
     private var isAccessory: Bool {
         family == .accessoryInline || family == .accessoryCircular || family == .accessoryRectangular

@@ -120,3 +120,11 @@ Asked for by the owner through the Android session; the same three changes were 
 - **Share:** a Share button in the Today toolbar and in the month view sends one line of text and a link to the website for the chosen place, so WhatsApp and others build a preview from the site's own image. The link shapes (Today `?d=`, month `&view=calendar#month`, Ramadan `/ramadan?d=`; `method=` and `asr=` only when chosen) are built in `ShareLinks` (MuslimSalatKit), with tests.
 - **Widgets:** the gallery preview was already a real sample (`placeholder` and `getSnapshot`). The large widget's rows now stretch to fill the widget, and the circular Lock Screen widget no longer repeats the prayer name. Check them with `MS_GALLERY=1` (debug builds), or `StoreScreenshots.testWidgetGallery`.
 - **Tips preview:** debug builds only, `MS_TIPS_PREVIEW=1` shows the Support screen with the four tips, for the in-app purchase review screenshot (`store/iap-review/tips-screen.png`).
+
+## Astrolabe widget (7 December 2026)
+
+- A second widget, "Astrolabe", in small, medium and large, beside "Prayer times". The dial, its numbers and the brass
+  pictures are the Vision Pro app's (`apps/vision-pro`, `design/layers.py`), copied into the kit (night plate only).
+- Both widgets are dark by default, also when the phone is in light mode. Light only if chosen in Settings › Display.
+- On a tinted Home Screen the Astrolabe widget shows the plain layout, because tinting flattens the brass.
+- Checked by drawing the views on the Mac, not yet in the simulator or on a device (memory use, widget picker).

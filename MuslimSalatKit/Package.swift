@@ -13,7 +13,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "MuslimSalatKit"),
-        .target(name: "MuslimSalatUI", dependencies: ["MuslimSalatKit"]),
+        .target(name: "MuslimSalatUI", dependencies: ["MuslimSalatKit"], resources: [.copy("Resources/Layers")]),
         .testTarget(name: "MuslimSalatKitTests", dependencies: ["MuslimSalatKit"]),
     ]
 )
