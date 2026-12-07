@@ -18,11 +18,16 @@ public struct TimesRequest: Codable, Equatable, Sendable {
         case ramadan
     }
 
-    public func url(_ span: Span, base: URL) -> URL {
+    /// The place as it goes in a URL path: a city name or "lat,lon" (commas stay, spaces become %20).
+    public var pathPlace: String {
         var allowed = CharacterSet.urlPathAllowed
         allowed.remove(charactersIn: "/?#%;")
-        let encoded = place.trimmingCharacters(in: .whitespacesAndNewlines)
+        return place.trimmingCharacters(in: .whitespacesAndNewlines)
             .addingPercentEncoding(withAllowedCharacters: allowed) ?? place
+    }
+
+    public func url(_ span: Span, base: URL) -> URL {
+        let encoded = pathPlace
         var root = base.absoluteString
         if root.hasSuffix("/") { root.removeLast() }
         let file: String

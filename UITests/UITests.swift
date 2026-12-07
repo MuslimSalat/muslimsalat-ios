@@ -30,6 +30,16 @@ final class MuslimSalatUITests: XCTestCase {
         screenshot(app, "today")
     }
 
+    func testTodayAndMonthHaveAShareButtonAndTheMonthListsTheDays() {
+        let app = launch()
+        XCTAssertTrue(app.staticTexts["next-name"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["share"].exists, "Share on Today")
+        app.buttons["month"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["month-2026-12-06"].waitForExistence(timeout: 10), "today's row")
+        XCTAssertTrue(app.buttons["share"].exists, "Share on Month")
+        screenshot(app, "month")
+    }
+
     func testQiblaTab() {
         let app = launch()
         app.tabBars.buttons["Qibla"].tap()

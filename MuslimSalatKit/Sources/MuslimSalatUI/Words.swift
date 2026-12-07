@@ -123,6 +123,10 @@ public struct Clock: Sendable {
     public func weekday(_ day: LocalDay) -> String { formatted(day, "EEEE") }
     public func shortDay(_ day: LocalDay) -> String { formatted(day, "EEEd") }
     public func dayMonth(_ day: LocalDay) -> String { formatted(day, "dMMMM") }
+    /// "Mon 7 Dec"
+    public func shortDate(_ day: LocalDay) -> String { formatted(day, "EEEdMMM") }
+    /// "December 2026"
+    public func monthYear(_ day: LocalDay) -> String { formatted(day, "MMMMy") }
 
     /// "0:57:12"
     public static func countdown(from now: Date, to end: Date) -> String {

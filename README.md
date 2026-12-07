@@ -111,3 +111,12 @@ Fajr, and only Fajr, plays its own recording with the extra line "as-salatu khay
 - `App/Resources/Audio/adhan-fajr-notify.caf`: the Fajr notification sound, the first 17.8 s with a one-second fade, mono IMA4 (iOS caps a notification sound at 30 s). Cut from the mp3 with `ffmpeg -t 17.8 -af afade=t=out:st=16.8:d=1.0 -ac 1 -ar 44100` then `afconvert -f caff -d ima4`.
 - Code: `AdhanPlayer.recording(fajr:)` and `NotificationScheduler.fajrClip` pick them; if a file is missing the standard adhan is used.
 - Provenance (repo only, not in the app or the store text): source abodehq/Athan-MP3, "Athan Al-fajer - Malek chebae.mp3", no licence stated; the owner confirmed on 6 Dec 2026 that we may use it. The Mac session removed the tags.
+
+## Month view, Share and widgets (7 December 2026)
+
+Asked for by the owner through the Android session; the same three changes were made on Android. In code, not yet in a store build (build 3 went to review on 6 December).
+
+- **Month view:** the calendar button in the Today toolbar opens the saved days of a month as a table (Fajr to Isha; in a Ramadan month Imsak is added and Maghrib reads Iftar). Today is gold, past days are dimmed, Fridays are marked, and the arrows go to the next or previous month when it is saved. `App/Views/MonthView.swift`.
+- **Share:** a Share button in the Today toolbar and in the month view sends one line of text and a link to the website for the chosen place, so WhatsApp and others build a preview from the site's own image. The link shapes (Today `?d=`, month `&view=calendar#month`, Ramadan `/ramadan?d=`; `method=` and `asr=` only when chosen) are built in `ShareLinks` (MuslimSalatKit), with tests.
+- **Widgets:** the gallery preview was already a real sample (`placeholder` and `getSnapshot`). The large widget's rows now stretch to fill the widget, and the circular Lock Screen widget no longer repeats the prayer name. Check them with `MS_GALLERY=1` (debug builds), or `StoreScreenshots.testWidgetGallery`.
+- **Tips preview:** debug builds only, `MS_TIPS_PREVIEW=1` shows the Support screen with the four tips, for the in-app purchase review screenshot (`store/iap-review/tips-screen.png`).

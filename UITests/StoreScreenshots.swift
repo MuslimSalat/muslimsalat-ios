@@ -65,6 +65,44 @@ final class StoreScreenshots: XCTestCase {
         try save(app, folder, "04-alerts-scrolled")
     }
 
+    /// The month table, plain and in Ramadan.
+    func testMonth() throws {
+        let (app, folder) = try launch()
+        XCTAssertTrue(app.buttons["month"].waitForExistence(timeout: 20))
+        app.buttons["month"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["month-2026-12-06"].waitForExistence(timeout: 20))
+        sleep(2)
+        try save(app, folder, "08-month")
+    }
+
+    func testMonthInRamadan() throws {
+        let (app, folder) = try launch("ramadan", ["MS_NOW": "2027-02-10T06:00:00+08:00", "TZ": "Asia/Kuala_Lumpur"])
+        XCTAssertTrue(app.buttons["month"].waitForExistence(timeout: 20))
+        app.buttons["month"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["month-2027-02-10"].waitForExistence(timeout: 20))
+        sleep(2)
+        try save(app, folder, "09-month-ramadan")
+    }
+
+    /// The widgets at their real sizes (debug builds: MS_GALLERY).
+    func testWidgetGallery() throws {
+        let (app, folder) = try launch("today", ["MS_GALLERY": "1"])
+        sleep(6)
+        try save(app, folder, "10-widgets")
+        app.swipeUp()
+        sleep(1)
+        try save(app, folder, "10-widgets-scrolled")
+    }
+
+    func testWidgetGalleryInRamadan() throws {
+        let (app, folder) = try launch("ramadan", ["MS_NOW": "2027-02-10T06:00:00+08:00", "TZ": "Asia/Kuala_Lumpur", "MS_GALLERY": "1"])
+        sleep(6)
+        try save(app, folder, "11-widgets-ramadan")
+        app.swipeUp()
+        sleep(1)
+        try save(app, folder, "11-widgets-ramadan-scrolled")
+    }
+
     /// The tip screen, for the review screenshot of the in-app purchases. The tips only show with the StoreKit test file.
     func testSupport() throws {
         let (app, folder) = try launch("today", ["MS_TIPS_PREVIEW": "1"])

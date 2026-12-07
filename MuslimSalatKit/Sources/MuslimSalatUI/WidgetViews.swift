@@ -165,7 +165,7 @@ public struct LargePrayerView: View {
                     .font(.system(size: 15, weight: strong ? .bold : .medium))
                     .lineLimit(1)
                     .padding(.horizontal, 10)
-                    .frame(maxHeight: 34)
+                    .frame(maxHeight: .infinity)
                     .foregroundStyle(row.state == .now ? Theme.goldText : row.state == .past ? Theme.dim : Theme.ink)
                     .background(row.state == .now ? Theme.goldSoft : .clear, in: RoundedRectangle(cornerRadius: 9))
                     .accessibilityElement(children: .combine)
@@ -195,7 +195,7 @@ public struct CircularPrayerView: View {
     public var body: some View {
         if let next = snapshot.next {
             ProgressView(timerInterval: snapshot.model.intervalStart...max(snapshot.model.intervalStart, next.time), countsDown: false) {
-                Text(snapshot.name)
+                EmptyView()
             } currentValueLabel: {
                 VStack(spacing: 0) {
                     Text(snapshot.name).font(.system(size: 11))
@@ -205,6 +205,7 @@ public struct CircularPrayerView: View {
                 .minimumScaleFactor(0.6)
             }
             .progressViewStyle(.circular)
+            .accessibilityLabel(Text(verbatim: "\(snapshot.name) \(snapshot.clock.time(next.time))"))
         }
     }
 }

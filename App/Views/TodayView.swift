@@ -7,6 +7,10 @@ struct TodayView: View {
     @Environment(\.horizontalSizeClass) private var width
 
     var body: some View {
+        NavigationStack { content }
+    }
+
+    private var content: some View {
         GeometryReader { space in
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 let now = model.now(context.date)
@@ -30,6 +34,16 @@ struct TodayView: View {
             }
         }
         .background(Theme.background.ignoresSafeArea())
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(Theme.background, for: .navigationBar)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                NavigationLink { MonthView() } label: { Image(systemName: "calendar") }
+                    .accessibilityLabel("Month")
+                    .accessibilityIdentifier("month")
+                TodayShare()
+            }
+        }
     }
 
     private func wide(_ day: DayModel, now: Date) -> some View {
@@ -54,6 +68,19 @@ struct TodayView: View {
         HeroCard(day: day, large: large)
         PrayerRows(day: day, large: large)
         TimesLine(day: day)
+    }
+}
+
+/// Shares the day on show: after Isha that is tomorrow, the same as the screen.
+private struct TodayShare: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 30)) { context in
+            if let day = model.dayModel(at: model.now(context.date)) {
+                ShareButton(kind: .today, day: day.shown.day)
+            }
+        }
     }
 }
 
