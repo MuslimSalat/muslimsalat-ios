@@ -1,5 +1,6 @@
 import SwiftUI
 import ImageIO
+import CoreText
 import MuslimSalatKit
 
 /// How much of the astrolabe is drawn: the full instrument for the large widget,
@@ -263,11 +264,36 @@ private struct Painter {
             label.opacity = bead.isPast && !bead.isCurrent ? 0.62 : 1
             label.translateBy(x: p.x, y: p.y - 2)
             label.rotate(by: .degrees(rot))
+            // Shapes, not text: iOS can fail to find a bundled font when it draws a saved widget.
+            let letters = outline(name, size: size)
             for (dx, dy) in [(-1.6, 0.0), (1.6, 0.0), (0.0, -1.6), (0.0, 1.6), (-1.1, -1.1), (1.1, 1.1), (-1.1, 1.1), (1.1, -1.1)] {
-                label.draw(Text(name).font(.arabic(size)).foregroundStyle(Color(hex: 0x0B1030)), at: CGPoint(x: dx, y: dy))
+                label.fill(letters.offsetBy(dx: dx, dy: dy), with: .color(Color(hex: 0x0B1030)))
             }
-            label.draw(Text(name).font(.arabic(size)).foregroundStyle(colour), at: .zero)
+            label.fill(letters, with: .color(colour))
         }
+    }
+
+    /// An Arabic word in Amiri as a path, centred on zero.
+    func outline(_ word: String, size: Double) -> Path {
+        let font = CTFontCreateWithName("AmiriQuran-Regular" as CFString, size, nil)
+        let key = NSAttributedString.Key(kCTFontAttributeName as String)
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: word, attributes: [key: font]))
+        var ascent: CGFloat = 0, descent: CGFloat = 0
+        let width = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
+        let word = CGMutablePath()
+        for run in CTLineGetGlyphRuns(line) as! [CTRun] {
+            let used = (CTRunGetAttributes(run) as NSDictionary)[kCTFontAttributeName] as! CTFont
+            for i in 0..<CTRunGetGlyphCount(run) {
+                var glyph = CGGlyph(), at = CGPoint.zero
+                CTRunGetGlyphs(run, CFRange(location: i, length: 1), &glyph)
+                CTRunGetPositions(run, CFRange(location: i, length: 1), &at)
+                if let shape = CTFontCreatePathForGlyph(used, glyph, nil) {
+                    word.addPath(shape, transform: CGAffineTransform(translationX: at.x, y: at.y))
+                }
+            }
+        }
+        // CoreText counts upwards from the baseline; the canvas counts downwards.
+        return Path(word).applying(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: -width / 2, ty: (ascent - descent) / 2))
     }
 
     /// The brass rule points at now, with the sun by day and the crescent at night.

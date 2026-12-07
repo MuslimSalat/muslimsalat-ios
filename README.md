@@ -127,4 +127,6 @@ Asked for by the owner through the Android session; the same three changes were 
   pictures are the Vision Pro app's (`apps/vision-pro`, `design/layers.py`), copied into the kit (night plate only).
 - Both widgets are dark by default, also when the phone is in light mode. Light only if chosen in Settings › Display.
 - On a tinted Home Screen the Astrolabe widget shows the plain layout, because tinting flattens the brass.
-- Checked by drawing the views on the Mac, not yet in the simulator or on a device (memory use, widget picker).
+- Checked in the widget picker on the iPhone simulator (all six previews). Not yet checked on a device (memory use).
+- Widgets and the Live Activity use the system serif, and the Arabic names on the large dial are drawn as shapes. The process that draws widgets can lose a font bundled with the app (the file moves on every install), and then shows the whole widget black. Keep bundled fonts out of widget views.
+- If previews stay black in the simulator after changing this, delete the app first: iOS keeps the saved previews while the build number is unchanged.

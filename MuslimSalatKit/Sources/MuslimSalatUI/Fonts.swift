@@ -7,7 +7,11 @@ public extension Font {
     /// Fraunces for headings and the countdown, with figures that do not jitter. Follows Dynamic Type.
     static func serif(_ size: CGFloat, relativeTo style: Font.TextStyle = .body, weight: CGFloat = 600, fixed: Bool = false) -> Font {
         #if canImport(UIKit)
-        let scaled = fixed ? size : UIFontMetrics(forTextStyle: style.uiStyle).scaledValue(for: size)
+        // Fixed sizes are the widgets and the Live Activity. iOS draws those in another process, which
+        // can lose track of a font file bundled with the app (after an update the file has moved), and
+        // then shows the whole widget black. So they use the system serif.
+        if fixed { return .system(size: size, weight: .semibold, design: .serif).monospacedDigit() }
+        let scaled = UIFontMetrics(forTextStyle: style.uiStyle).scaledValue(for: size)
         func tag(_ s: String) -> Int { s.unicodeScalars.reduce(0) { $0 << 8 | Int($1.value) } }
         let variation: [Int: CGFloat] = [tag("wght"): weight, tag("opsz"): min(144, max(9, scaled))]
         let variationKey = UIFontDescriptor.AttributeName(rawValue: "NSCTFontVariationAttribute")

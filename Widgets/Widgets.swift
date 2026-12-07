@@ -114,7 +114,12 @@ struct PrayerProvider: TimelineProvider {
 /// London in winter, for the placeholder and the widget gallery.
 enum Sample {
     static func entry(at now: Date) -> PrayerEntry {
-        let zone = TimeZone(identifier: "Europe/London")!
+        // A zone where it is 12:40 right now, so the sample's countdown runs at any hour instead of reading 0:00.
+        let seconds = Int(now.timeIntervalSince1970) % 86_400
+        var offset = (12 * 3600 + 40 * 60 - seconds) / 60 * 60
+        if offset < -10 * 3600 { offset += 86_400 }
+        if offset > 14 * 3600 { offset -= 86_400 }
+        let zone = TimeZone(secondsFromGMT: offset)!
         let today = LocalDay(now, in: zone)
         let days = (-1...2).map { offset in
             let day = today.adding(days: offset)
@@ -124,8 +129,7 @@ enum Sample {
         let info = PlaceInfo(city: "London", state: "", country: "UK", countryCode: "GB", timeZoneID: zone.identifier,
                              latitude: 51.5081, longitude: -0.128, qibla: 119, methodName: "")
         let table = Timetable(info: info, days: days)
-        let noon = today.date(at: ClockTime(hour: 12, minute: 40), in: zone) ?? now
-        guard let model = DayModel(timetable: table, settings: AppSettings(), now: noon) else {
+        guard let model = DayModel(timetable: table, settings: AppSettings(), now: now) else {
             return PrayerEntry(date: now, content: .noPlace)
         }
         return PrayerEntry(date: now, content: .times(PrayerSnapshot(model: model, clock: Clock(timeZone: zone, use24Hour: nil), place: "London")))
