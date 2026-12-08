@@ -130,3 +130,12 @@ Asked for by the owner through the Android session; the same three changes were 
 - Checked in the widget picker on the iPhone simulator (all six previews). Not yet checked on a device (memory use).
 - Widgets and the Live Activity use the system serif, and the Arabic names on the large dial are drawn as shapes. The process that draws widgets can lose a font bundled with the app (the file moves on every install), and then shows the whole widget black. Keep bundled fonts out of widget views.
 - If previews stay black in the simulator after changing this, delete the app first: iOS keeps the saved previews while the build number is unchanged.
+
+## Release
+
+`tools/release.sh <build> <work folder> --upload`
+
+Do not export a plain unsigned archive. It drops the App Group and time-sensitive
+entitlements: the app still works, but widgets say "Open MuslimSalat to choose a
+place" (builds 1 to 4 did this). The script writes them in and refuses to upload
+if any is missing from the exported app.

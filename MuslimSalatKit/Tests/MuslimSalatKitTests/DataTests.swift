@@ -230,3 +230,26 @@ final class UpdateTests: XCTestCase {
         XCTAssertEqual(after, before)
     }
 }
+
+final class StoreTests: XCTestCase {
+    func testOldPrivateFolderMovesIntoTheSharedOneOnlyOnce() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let old = root.appendingPathComponent("own"), new = root.appendingPathComponent("group")
+
+        SharedStore.adopt(old, into: new)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: new.path), "nothing to copy on a fresh install")
+
+        var settings = AppSettings()
+        settings.methodID = "mwl"
+        SharedStore(files: FileStore(folder: old)).save(settings)
+        SharedStore.adopt(old, into: new)
+        let shared = SharedStore(files: FileStore(folder: new))
+        XCTAssertEqual(shared.settings.methodID, "mwl")
+
+        settings.methodID = "isna"
+        shared.save(settings)
+        SharedStore.adopt(old, into: new)
+        XCTAssertEqual(shared.settings.methodID, "isna", "later changes are not overwritten")
+    }
+}

@@ -174,9 +174,21 @@ public struct SharedStore: Sendable {
 
     /// The App Group container; the app's own folder if the group is unavailable.
     public static func standard() -> SharedStore {
-        let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)
-            ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return SharedStore(files: FileStore(folder: root.appendingPathComponent("MuslimSalat", isDirectory: true)))
+        let own = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("MuslimSalat", isDirectory: true)
+        guard let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) else {
+            return SharedStore(files: FileStore(folder: own))
+        }
+        let shared = group.appendingPathComponent("MuslimSalat", isDirectory: true)
+        adopt(own, into: shared)
+        return SharedStore(files: FileStore(folder: shared))
+    }
+
+    /// TestFlight builds 1 to 4 were signed without the App Group and saved in the
+    /// app's own folder. Copy that over once, so the place and settings stay.
+    static func adopt(_ old: URL, into folder: URL) {
+        guard !FileManager.default.fileExists(atPath: folder.path) else { return }
+        try? FileManager.default.copyItem(at: old, to: folder)
     }
 
     public var settings: AppSettings {
