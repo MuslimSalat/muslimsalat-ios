@@ -310,6 +310,9 @@ final class AppModel {
         defaults.set(session.id, forKey: "ms.lastAdhan")
         adhan = session
         play(session.prayer)
+        #if GLASSES
+        GlassesFeature.prayerTime(session)
+        #endif
     }
 
     func stopAdhan() {

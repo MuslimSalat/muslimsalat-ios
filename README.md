@@ -139,3 +139,7 @@ Do not export a plain unsigned archive. It drops the App Group and time-sensitiv
 entitlements: the app still works, but widgets say "Open MuslimSalat to choose a
 place" (builds 1 to 4 did this). The script writes them in and refuses to upload
 if any is missing from the exported app.
+
+## Meta glasses testers' build (8 December 2026)
+
+`python3 -I ../meta-glasses/ios/testers.py developer` (or `release-channel`) writes `MuslimSalatGlasses.xcodeproj` from this project, adding the module and a Settings > Glasses screen. The store project never references Meta's toolkit; the code here is behind `#if GLASSES`. Details: `../meta-glasses/docs/submission/README.md`. Never submit that build for public release.

@@ -6,3 +6,5 @@ xcuserdata/
 .swiftpm/
 DerivedData/
 build/
+# Written by ../meta-glasses/ios/testers.py; holds the Meta client token.
+MuslimSalatGlasses.xcodeproj/

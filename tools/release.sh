@@ -10,11 +10,14 @@ set -e
 build=$1 out=$2
 [[ -n $build && -n $out ]] || { echo "usage: tools/release.sh <build> <work folder> [--upload]"; exit 2 }
 cd ${0:A:h}/..
+# The glasses testers' build passes its own project and entitlements (apps/meta-glasses/ios/testers.py).
+project=${PROJECT:-MuslimSalat.xcodeproj}
+entitlements=${APP_ENTITLEMENTS:-Config/App.entitlements}
 archive=$out/MuslimSalat.xcarchive
 rm -rf $archive $out/export $out/ipa
 mkdir -p $out
 
-xcodebuild archive -project MuslimSalat.xcodeproj -scheme MuslimSalat -destination 'generic/platform=iOS' \
+xcodebuild archive -project $project -scheme MuslimSalat -destination 'generic/platform=iOS' \
   -archivePath $archive -derivedDataPath $out/build CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=$build > $out/archive.log
 
 app=Payload/MuslimSalat.app
@@ -23,7 +26,7 @@ bundles=(
   "Watch/MuslimSalat.app/PlugIns/SalatWidgets.appex:../apple-watch/Widgets.entitlements"
   "Watch/MuslimSalat.app:../apple-watch/Watch.entitlements"
   "PlugIns/MuslimSalatWidgets.appex:Config/Widgets.entitlements"
-  ".:Config/App.entitlements"
+  ".:$entitlements"
 )
 for pair in $bundles; do
   codesign --force --sign - --entitlements ${pair#*:} $archive/Products/Applications/MuslimSalat.app/${pair%:*}

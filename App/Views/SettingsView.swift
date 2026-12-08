@@ -4,6 +4,9 @@ import MuslimSalatUI
 
 enum SettingsRoute: Hashable {
     case location, method, alerts, prayer(Prayer), ramadan, display, about, support, privacy, credits
+    #if GLASSES
+    case glasses
+    #endif
 }
 
 /// Same order on every platform: Location, Method, Asr, Alerts, Ramadan, Display, General (SPEC §4).
@@ -41,6 +44,9 @@ struct SettingsView: View {
                     link(.ramadan, RowLabel(title: String(localized: "Ramadan"),
                                             value: model.settings.suhoorMinutes == 0 ? String(localized: "Suhoor off") : String(localized: "Suhoor \(model.settings.suhoorMinutes) min"),
                                             icon: "moon"))
+                    #if GLASSES
+                    link(.glasses, RowLabel(title: "Glasses", value: GlassesFeature.rowValue, icon: "eyeglasses"))
+                    #endif
                 }
                 .listRowBackground(Theme.card)
                 Section {
@@ -76,6 +82,9 @@ struct SettingsView: View {
         case .support: SupportView()
         case .privacy: PrivacyView()
         case .credits: CreditsView()
+        #if GLASSES
+        case .glasses: GlassesSettingsView()
+        #endif
         }
     }
 

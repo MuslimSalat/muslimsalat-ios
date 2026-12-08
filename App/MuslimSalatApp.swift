@@ -14,6 +14,10 @@ struct MuslimSalatApp: App {
             RootView()
                 .environment(model)
                 .task { model.tips.start() }
+                #if GLASSES
+                // Meta AI answers a connect request with a link back into the app.
+                .onOpenURL { GlassesFeature.coordinator.handle($0) }
+                #endif
         }
         .onChange(of: phase, initial: true) { _, phase in
             switch phase {
@@ -33,6 +37,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         NotificationScheduler().registerCategories()
         Appearance.apply()
+        #if GLASSES
+        // Testers' build only (apps/meta-glasses): also runs when the glasses start the app by voice.
+        GlassesFeature.start()
+        #endif
         // Started by iOS after a move: listen again so the new place reaches us.
         let model = AppModel.shared
         if model.settings.updateWhileTravelling && model.settings.automaticLocation { model.location.setTravelUpdates(true) }
