@@ -1,145 +1,133 @@
 # MuslimSalat for iPhone and iPad
 
-Follows `../SPEC.md`.
+Prayer times, adhan alerts and Qibla for iPhone and iPad, with widgets, a Live Activity and a month of times offline. It uses your local mosque's timetable by default.
 
-## Status
+Part of [MuslimSalat](https://muslimsalat.com). Built with Swift and SwiftUI. The Apple Watch app ships inside this app.
 
-Design approved on 6 December 2026 (below). Building the app.
+| | | | | |
+|:-:|:-:|:-:|:-:|:-:|
+| <img src="store/screenshots/01-today.png" width="160" alt="Today"> | <img src="store/screenshots/02-qibla.png" width="160" alt="Qibla"> | <img src="store/screenshots/03-ramadan.png" width="160" alt="Ramadan"> | <img src="store/screenshots/04-alerts.png" width="160" alt="Alerts"> | <img src="store/screenshots/05-settings.png" width="160" alt="Settings"> |
 
-## Design sources
+| | |
+|:-:|:-:|
+| <img src="store/screenshots/ipad/06-today-landscape.png" width="480" alt="iPad, Today in landscape"> | <img src="docs/widgets/widgets-day.png" width="360" alt="Home Screen widgets"> |
 
-`design/*.py` generate the mockup boards (`python3 -B design/build.py`, output in `design/root/`, not committed); `python3 -B design/export.py` renders them to `docs/design/`.
+## Features
 
-## Build notes
+- **Today** with the next prayer, a live countdown and the day drawn as an arch, Jumu'ah on Fridays, and the Gregorian and Hijri date
+- **Month view** of the saved days, and a **Share** button that sends a link to the times on the website
+- **Alerts** for each prayer: adhan, chime, vibrate, silent or off, plus an optional reminder before the prayer. Fajr has its own adhan recording
+- **Ramadan mode** that switches on by itself: Suhoor reminder, Imsak and Iftar
+- **Local mosque times** by default, or any calculation method and Asr setting you choose
+- **Qibla** with the astrolabe dial, true north and a haptic when you face the Kaaba
+- **Widgets**: "Prayer times" and "Astrolabe" on the Home Screen, Lock Screen widgets, and a Live Activity with a Dynamic Island countdown
+- **iPad** layout with two columns and a "Coming days" table
+- **Works offline**, with no account, ads or tracking. Optional tips in Settings unlock nothing
 
-- Update check: `/api/apps.json` (SPEC §7) is not deployed yet; build against a local v5 or a fixture.
-- The iOS API key is live (confirmed 6 December 2026).
-- Local mosque matching (SPEC §2): send no `method` and no `asr` unless the user picked one; never store `prayer_method_id` and resend it; refetch after ~5 km or another city; show "Times: <prayer_method_name>" on home and settings.
-- A later re-approval gets a new dated entry under "Approved design"; never overwrite an earlier one.
-- Support (SPEC §8): Settings → About → "Support MuslimSalat", four consumable StoreKit 2 tips (`<bundle id>.tip3/.tip10/.tip25/.tip50`; $2.99/$9.99/$24.99/$49.99), exact wording from §8, unlock nothing, behind `SUPPORT_ENABLED`, section hidden if no product loads; handle pending and failed purchases and finish every transaction; declare purchases in the privacy label and policy; sandbox testing only. App Store Connect agreement, tax, banking and product creation are the owner's.
+## Getting started
 
-## Approved design
+### Requirements
 
-### 6 December 2026
+- A Mac with Xcode 16 or later (the project uses Xcode's folder-based project format)
+- An iOS 17 or later simulator or device
+- The [Apple Watch repo](https://github.com/MuslimSalat/muslimsalat-apple-watch), because this project builds the watch app and embeds it in the iPhone app
 
-Approved by the owner ("Approve, all proposals"). Design: https://claude.ai/artifact/H8AwvP2Rv2XXsJakGDZqjU
+### Build and run
 
-#### Feature list as approved
+Clone both repos into the same folder. The watch repo must be in a folder named `apple-watch`:
 
-- **Today:** next prayer as the hero (name, time, live countdown, the day drawn as an arch); current prayer in gold, past ones dimmed; Friday Dhuhr reads Jumu'ah; after Isha the hero is tomorrow's Fajr; Gregorian and Hijri date; times in the place's own time zone; "Times: <mosque>" line.
-- **Alerts:** each prayer Adhan, Chime, Vibrate, Silent or Off, plus "set all"; adhan by default for the five prayers; sunrise off (silent notice optional); pre-prayer reminder off/5/10/15/20/30; Time Sensitive with Stop and Play full adhan; scheduled from saved times, topped up at launch and in the background, under iOS's 64 limit.
-- **Qibla:** the website's astrolabe dial, true north, turn left/right, gold glow and haptic when facing, calibration and hold-flat hints, bearing and distance when there is no compass.
-- **Ramadan:** turns itself on and off; banner and day counter; Suhoor reminder (30 min before Imsak; off/15/30/45/60), never an adhan; Imsak "stop eating soon / Fajr ends suhoor"; Iftar is the Maghrib adhan, one alert; Hijri adjustment -2..+2.
-- **Place and calculation:** automatic location, city search, saved places; "Automatic: my local mosque" by default; a chosen method (or Asr) replaces it, with a note; Asr Automatic, Standard or Hanafi; refetch after about 5 km or another city.
-- **Offline:** this month saved, next month near month's end; alerts never need the network; refetch on new place, method, Asr, month or time zone.
-- **iPhone and iPad surfaces:** Home Screen widgets (small, medium, large); Lock Screen widgets (inline, circular, rectangular); Live Activity and Dynamic Island countdown; iPad two columns with a Coming days table; App Group shared with a later watch app.
-- **Updates (SPEC 7):** silent refetch on new data; dismissible "Update available" once per version; "Please update" that never blocks; notices once.
-- **Support (SPEC 8):** Settings, About, "Support MuslimSalat": four optional consumable tips ($2.99, $9.99, $24.99, $49.99) that unlock nothing.
-- **Display and general:** 12/24 hour; System/Light/Dark; follows the system language, reusing the website's translations where they fit; Dynamic Type, VoiceOver, Reduce Motion; no account, ads or tracking.
+```bash
+git clone https://github.com/MuslimSalat/muslimsalat-ios.git
+git clone https://github.com/MuslimSalat/muslimsalat-apple-watch.git apple-watch
+open muslimsalat-ios/MuslimSalat.xcodeproj
+```
 
-#### Decisions
+In Xcode, choose the `MuslimSalat` scheme and an iPhone or iPad simulator, then press Run. The scheme uses `Config/Tips.storekit`, so the tips screen works in the simulator without App Store Connect.
 
-| # | Question | Owner's answer |
-|---|---|---|
-| 1 | Bundle id | `com.muslimsalat.app` (widgets `.widgets`, App Group `group.com.muslimsalat.app`, tips `.tip3 .tip10 .tip25 .tip50`) |
-| 2 | Notification clip length | About 18 s, ending at a natural pause |
-| 3 | Imsak equal to Fajr | One row, one alert |
-| 4 | Fajr recording with "as-salatu khayrun min an-nawm" | Fajr uses its own recording (supplied 6 Dec 2026, see "Fajr adhan" below); every other prayer keeps the standard adhan |
-| 5 | "Ring even on silent" (iOS 26 alarms) | Left out of version 1 |
-| 6 | iPad "Coming days" table | Keep |
-| 7 | "Update while travelling" (Always location) | Include, off by default |
+Signing is automatic and no team is set. The simulator needs nothing more. To run on a real device, pick your own team under Signing & Capabilities for each target. You will probably need to change the bundle identifiers (`com.muslimsalat.app…`) and the App Group (`group.com.muslimsalat.app`) to ones your team can register.
 
-#### Boards
+Debug builds read a few environment variables (set them in the scheme under Run > Arguments; see `App/Model/Demo.swift`):
 
-**Overview and feature list**
+- `MS_DEMO=today|fresh|ramadan|offline|shared` loads sample data, and `MS_NOW=2026-12-06T12:40:00Z` fixes the clock
+- `MS_GALLERY=1` shows every widget at its real size, and `MS_TIPS_PREVIEW=1` shows the tips screen
+- `MS_BASE_URL=http://localhost:8080` points the app at a local server
 
-![Overview and feature list](docs/design/Main.png)
+### Run the tests
 
-**First-run setup**
+```bash
+swift test --package-path MuslimSalatKit
+```
 
-![First-run setup](docs/design/FirstRun.png)
+That runs the unit tests of the shared package on your Mac. In Xcode, Product > Test runs those tests and the UI tests in `UITests/` on the simulator you picked. `UITests/StoreScreenshots.swift` also writes the App Store screenshots when `TEST_RUNNER_MS_SHOTS_DIR` is set.
 
-**Today**
+Release builds are made and signed by the maintainers with `tools/release.sh`. You never need it to build or contribute.
 
-![Today](docs/design/Today.png)
+## Project structure
 
-**Ramadan mode**
+```
+App/             iPhone and iPad app: SwiftUI views, model, alerts, adhan, Live Activity, tips
+Widgets/         Home Screen and Lock Screen widgets, Live Activity views
+MuslimSalatKit/  Swift package. MuslimSalatKit: API client, cache, alert scheduling, Hijri, Qibla
+                 (no UI, with unit tests). MuslimSalatUI: the look shared by the app and widgets
+Shared/          Fonts and images used by the app and widgets
+UITests/         UI tests and the store screenshot generator
+Config/          Info.plists, entitlements, StoreKit test file
+design/          Sources for the design boards in docs/design
+store/           App Store screenshots
+tools/           Release script and asset helpers
+```
 
-![Ramadan mode](docs/design/Ramadan.png)
+## How it works
 
-**Adhan and notifications**
+Prayer times come from the [MuslimSalat](https://muslimsalat.com) API. The app saves the current month (and the next one near month end) and schedules local notifications from it, so alerts never need the network. They are topped up at launch and by a background refresh, within iOS's limit of 64 pending notifications.
 
-![Adhan and notifications](docs/design/Adhan.png)
+A few rules worth knowing before you change anything:
 
-**Qibla**
+- **Local mosque first.** Don't send a `method` or `asr` value unless the user picked one, and never store `prayer_method_id` to send it back. Without them, the API uses the local mosque's own timetable, and the app shows its name ("Times: Regent's Park Mosque"). Times are fetched again after a move of about 5 km or to another city.
+- **Times are local to the place**, not the phone's time zone.
+- **The API key** in `App/Config.swift` identifies this app. It isn't a secret. If you publish your own build, please ask for your own key at info@muslimsalat.com.
+- **API quirks** (handled in `MuslimSalatKit/Sources/MuslimSalatKit/APIModels.swift` and `Dates.swift`): dates come unpadded (`2026-12-6`), times look like `6:05 am`, numbers sometimes arrive as strings, and an unknown place comes back with `status_valid: 0`.
+- **Notification sounds** are capped at 30 seconds by iOS, so alerts use short `.caf` clips from `App/Resources/Audio/` and the full adhan plays in the app. Alert identifiers (`ms.<day>.<prayer>`) match the Apple Watch app's, so an alert shows only once.
+- **Widgets** read the saved place through the App Group. Keep bundled fonts out of widget views: the widget process can lose them and then draws the whole widget black. If previews stay black in the simulator, delete the app and run it again.
 
-![Qibla](docs/design/Qibla.png)
+Code behind `#if GLASSES` belongs to a separate Meta glasses build and isn't compiled into this project.
 
-**Settings**
+## Contributing
 
-![Settings](docs/design/Settings.png)
+Contributions are welcome: bug reports, fixes and new features.
 
-**Location search**
+1. Open an issue first for anything bigger than a small fix, so we can agree on the approach.
+2. Keep pull requests focused on one change.
+3. Run `swift test --package-path MuslimSalatKit` before you push, and check the change on an iPhone and an iPad simulator, in light and dark mode.
 
-![Location search](docs/design/Location.png)
+Please keep Dynamic Type, VoiceOver and Reduce Motion working.
 
-**Errors and offline**
+## Design
 
-![Errors and offline](docs/design/States.png)
+The original design boards are in [`docs/design`](docs/design). To regenerate them, run `python3 -B design/build.py` and then `python3 -B design/export.py` (needs Google Chrome).
 
-**Widgets, Lock Screen, Dynamic Island**
+<details>
+<summary>Show the design boards</summary>
 
-![Widgets, Lock Screen, Dynamic Island](docs/design/Surfaces.png)
+| | |
+|:-:|:-:|
+| Overview<br><img src="docs/design/Main.png" width="380"> | First run<br><img src="docs/design/FirstRun.png" width="380"> |
+| Today<br><img src="docs/design/Today.png" width="380"> | Ramadan<br><img src="docs/design/Ramadan.png" width="380"> |
+| Adhan and alerts<br><img src="docs/design/Adhan.png" width="380"> | Qibla<br><img src="docs/design/Qibla.png" width="380"> |
+| Settings<br><img src="docs/design/Settings.png" width="380"> | Location search<br><img src="docs/design/Location.png" width="380"> |
+| Errors and offline<br><img src="docs/design/States.png" width="380"> | Widgets, Lock Screen, Dynamic Island<br><img src="docs/design/Surfaces.png" width="380"> |
+| iPad<br><img src="docs/design/iPad.png" width="380"> | Updates<br><img src="docs/design/Updates.png" width="380"> |
+| Support<br><img src="docs/design/Support.png" width="380"> | Widgets in Ramadan<br><img src="docs/widgets/widgets-ramadan.png" width="380"> |
+| Support tips in the app<br><img src="store/iap-review/tips-screen.png" width="380"> | |
 
-**iPad**
+</details>
 
-![iPad](docs/design/iPad.png)
+## MuslimSalat apps
 
-**Updates**
+[Android](https://github.com/MuslimSalat/muslimsalat-android) · **iPhone and iPad** · [Apple Watch](https://github.com/MuslimSalat/muslimsalat-apple-watch) · [Wear OS](https://github.com/MuslimSalat/muslimsalat-wear-os) · [Mac](https://github.com/MuslimSalat/muslimsalat-macos) · [Windows](https://github.com/MuslimSalat/muslimsalat-windows) · [ChromeOS](https://github.com/MuslimSalat/muslimsalat-chromeos) · [Vision Pro](https://github.com/MuslimSalat/muslimsalat-vision-pro) · [Meta Quest](https://github.com/MuslimSalat/muslimsalat-quest) · [Meta glasses](https://github.com/MuslimSalat/muslimsalat-meta-glasses) · [WordPress](https://github.com/MuslimSalat/muslimsalat-wordpress)
 
-![Updates](docs/design/Updates.png)
+## License
 
-**Support**
+The code is licensed under [Apache 2.0](LICENSE). The fonts (Amiri Quran, Fraunces) are under the SIL Open Font License, see [`AmiriQuran-OFL.txt`](Shared/Fonts/AmiriQuran-OFL.txt) and [`Fraunces-OFL.txt`](Shared/Fonts/Fraunces-OFL.txt). The adhan recordings aren't covered by the Apache license.
 
-![Support](docs/design/Support.png)
-
-## Fajr adhan
-
-Fajr, and only Fajr, plays its own recording with the extra line "as-salatu khayrun min an-nawm".
-
-- `App/Resources/Audio/adhan-fajr.mp3`: the full recording (4 min 2 s, 96 kbps, no tags), played with AVAudioPlayer while the app is open or when a Fajr notification is tapped.
-- `App/Resources/Audio/adhan-fajr-notify.caf`: the Fajr notification sound, the first 17.8 s with a one-second fade, mono IMA4 (iOS caps a notification sound at 30 s). Cut from the mp3 with `ffmpeg -t 17.8 -af afade=t=out:st=16.8:d=1.0 -ac 1 -ar 44100` then `afconvert -f caff -d ima4`.
-- Code: `AdhanPlayer.recording(fajr:)` and `NotificationScheduler.fajrClip` pick them; if a file is missing the standard adhan is used.
-- Provenance (repo only, not in the app or the store text): source abodehq/Athan-MP3, "Athan Al-fajer - Malek chebae.mp3", no licence stated; the owner confirmed on 6 Dec 2026 that we may use it. The Mac session removed the tags.
-
-## Month view, Share and widgets (7 December 2026)
-
-Asked for by the owner through the Android session; the same three changes were made on Android. In code, not yet in a store build (build 3 went to review on 6 December).
-
-- **Month view:** the calendar button in the Today toolbar opens the saved days of a month as a table (Fajr to Isha; in a Ramadan month Imsak is added and Maghrib reads Iftar). Today is gold, past days are dimmed, Fridays are marked, and the arrows go to the next or previous month when it is saved. `App/Views/MonthView.swift`.
-- **Share:** a Share button in the Today toolbar and in the month view sends one line of text and a link to the website for the chosen place, so WhatsApp and others build a preview from the site's own image. The link shapes (Today `?d=`, month `&view=calendar#month`, Ramadan `/ramadan?d=`; `method=` and `asr=` only when chosen) are built in `ShareLinks` (MuslimSalatKit), with tests.
-- **Widgets:** the gallery preview was already a real sample (`placeholder` and `getSnapshot`). The large widget's rows now stretch to fill the widget, and the circular Lock Screen widget no longer repeats the prayer name. Check them with `MS_GALLERY=1` (debug builds), or `StoreScreenshots.testWidgetGallery`.
-- **Tips preview:** debug builds only, `MS_TIPS_PREVIEW=1` shows the Support screen with the four tips, for the in-app purchase review screenshot (`store/iap-review/tips-screen.png`).
-
-## Astrolabe widget (7 December 2026)
-
-- A second widget, "Astrolabe", in small, medium and large, beside "Prayer times". The dial, its numbers and the brass
-  pictures are the Vision Pro app's (`apps/vision-pro`, `design/layers.py`), copied into the kit (night plate only).
-- Both widgets are dark by default, also when the phone is in light mode. Light only if chosen in Settings › Display.
-- On a tinted Home Screen the Astrolabe widget shows the plain layout, because tinting flattens the brass.
-- Checked in the widget picker on the iPhone simulator (all six previews). Not yet checked on a device (memory use).
-- Widgets and the Live Activity use the system serif, and the Arabic names on the large dial are drawn as shapes. The process that draws widgets can lose a font bundled with the app (the file moves on every install), and then shows the whole widget black. Keep bundled fonts out of widget views.
-- If previews stay black in the simulator after changing this, delete the app first: iOS keeps the saved previews while the build number is unchanged.
-
-## Release
-
-`tools/release.sh <build> <work folder> --upload`
-
-Do not export a plain unsigned archive. It drops the App Group and time-sensitive
-entitlements: the app still works, but widgets say "Open MuslimSalat to choose a
-place" (builds 1 to 4 did this). The script writes them in and refuses to upload
-if any is missing from the exported app.
-
-## Meta glasses testers' build (8 December 2026)
-
-`python3 -I ../meta-glasses/ios/testers.py developer` (or `release-channel`) writes `MuslimSalatGlasses.xcodeproj` from this project, adding the module and a Settings > Glasses screen. The store project never references Meta's toolkit; the code here is behind `#if GLASSES`. Details: `../meta-glasses/docs/submission/README.md`. Never submit that build for public release.
+The MuslimSalat name and logo aren't covered by the license either. Please use a different name for your own builds.
