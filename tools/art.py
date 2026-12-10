@@ -1,6 +1,7 @@
 import json, os, re, shutil, subprocess, sys, tempfile
-A = "/Users/basit/projects/MuslimSalat.com/apps/ios"
-S = "/Users/basit/projects/MuslimSalat.com/v5/internal/web/static"
+A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # this repo
+# The website's static art (not in this repo). Set MS_WEB_STATIC to point elsewhere.
+S = os.environ.get("MS_WEB_STATIC", os.path.normpath(os.path.join(A, "..", "..", "v5", "internal", "web", "static")))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 def imageset(catalog, name, src):
     d = os.path.join(catalog, name + ".imageset"); os.makedirs(d, exist_ok=True)
